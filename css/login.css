@@ -1,0 +1,125 @@
+body {
+    font-family: "Poppins", sans-serif;
+    background-image: url(../images/planofun_login.png);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+}
+
+.container {
+    background: #eeedee;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+}
+
+h2 {
+    color: #a588af;
+    margin-bottom: 10px;
+    font-size: 22px;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+}
+
+label {
+    text-align: left;
+    margin-bottom: 5px;
+    color: #555;
+    font-weight: bold;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"] {
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #23f107;
+    border-radius: 4px;
+    font-size: 16px;
+    color: #333; /* CORRIGIDO: Era 're', agora é um cinza escuro legível */
+    background-color: cb9fe4; /* Adiciona um fundo branco para contraste */
+}
+
+/* --- ESTILOS PARA O PLACEHOLDER (Adicionados/Modificados) --- */
+/* A cor do texto do placeholder é definida para a mesma cor do container (#cb9fe4) */
+input::placeholder {
+    color: #cb9fe4; 
+    opacity: 1; /* Garante que não haja transparência (padrão em alguns navegadores) */
+}
+
+/* Chrome, Edge, Safari, Opera */
+input::-webkit-input-placeholder {
+    color: #cb9fe4;
+}
+
+/* Firefox 19+ */
+input::-moz-placeholder {
+    color: #cb9fe4;
+    opacity: 1; 
+}
+
+/* IE 10+ */
+input:-ms-input-placeholder {
+    color: #cb9fe4;
+}
+
+button {
+    background-color: #520baf;
+    color: white;
+    padding: 10px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background-color 0.3s;
+}
+
+button:hover {
+    background-color: #23f107;
+}
+
+.alerta {
+    padding: 10px;
+    margin-bottom: 15px;
+    border-radius: 4px;
+    font-weight: bold;
+}
+
+.sucesso {
+    background-color: #d4edda;
+    color: #0d7726;
+    border: 1px solid #c3e6cb;
+}
+
+.erro {
+    background-color: #f8d7da;
+    color: #c70f22c7;
+    border: 1px solid #f5c6cb;
+}
+
+a {
+    color: #a608f0;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* Logo do formulário de cadastro */
+.logo-cadastro img {
+    max-width: 89px;
+    width: 100%;
+    height: auto;
+    display: block;
+    margin: 0 auto 18px auto;
+}
+

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+    <script>
+        // Carrega o CSS com cache-busting (desenvolvimento)
+        (function(){
+            var l = document.createElement('link');
+            l.rel = 'stylesheet';
+            l.href = '../css/base.css?v=' + Date.now();
+            document.head.appendChild(l);
+        })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cabin:ital,wght@0,400..700;1,400..700&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+    <title>Novembro Azul - Detalhes do Evento</title>
+</head>
+<body>
+    <!-- ===== MENU FIXO COM LOGO ===== -->
+    <header class="menu">
+        <div class="logo">
+            <img src="images/logotipoo.png.png" alt="Logo do Site">
+        </div>
+    </header>
+
+    <!-- ===== CONTEÚDO PRINCIPAL ===== -->
+    <main class="container">
+        <section class="evento">
+            <h1>Novembro Azul</h1>
+
+            <div class="evento-content">
+                <img src="images/exp-evento1.png" alt="Novembro Azul" class="evento-imagem">
+
+                <div class="descricao">
+                    <h2>Conscientização Masculina</h2>
+                    <p>O Novembro Azul é uma campanha de conscientização realizada por diversas entidades no mês de novembro, dirigida especialmente aos homens. O objetivo é reforçar a importância da prevenção e do diagnóstico precoce do câncer de próstata.</p>
+                    <p>Esse movimento mundial acontece durante todo o mês de novembro e incentiva consultas médicas regulares e exames preventivos, promovendo saúde e bem-estar masculino.</p>
+                </div>
+            </div>
+
+            <!-- Botão azul original -->
+            <div class="btn-center">
+                <a href="index.html" class="voltar-btn">Voltar para Página Inicial</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="rodape">&copy; <?php echo date('Y'); ?> - Seu Site</footer>
+
+    <!-- auth check removed: não há área de login nesta página -->
+</body>
+</html>

@@ -1,0 +1,50 @@
+-- alter_usuarios_ass-is_admin.sql
+
+
+
+-- Objetivo: Adicionar a coluna de administração à tabela de usuários.
+
+-- Seleciona a tabela 'usuarios'
+ALTER TABLE `usuarios`
+-- Adiciona a nova coluna chamada 'is_admin'
+ADD COLUMN `is_admin` 
+    TINYINT(1)        -- Tipo de dado: Inteiro muito pequeno (1 byte), ideal para booleanos (0 ou 1)
+    NOT NULL          -- Não permite valores nulos (deve ser sempre 0 ou 1)
+    DEFAULT 0;        -- Valor padrão é 0 (Falso), significando que o usuário NÃO é um administrador por padrão.
+
+-- INSTRUÇÕES PÓS-EXECUÇÃO:
+-- Depois de rodar este comando, você precisará definir manualmente quais usuários são administradores.
+-- Exemplo de comando para tornar o usuário com ID=1 um administrador:
+-- UPDATE usuarios SET is_admin = 1 WHERE id = 1;
+
+
+
+
+-- create_eventos.sql
+-- Objetivo: Criar a tabela 'eventos' para armazenar submissões de eventos.
+
+-- Cria a tabela 'eventos' se ela ainda não existir
+CREATE TABLE IF NOT EXISTS `eventos` (
+    -- Coluna principal: ID do Evento
+    `id` INT UNSIGNED NOT NULL AUTO_INCREMENT, -- Chave primária, inteira, sem sinal, auto-incrementada
+    
+    -- Detalhes do Evento
+    `imagem` VARCHAR(255) DEFAULT NULL,        -- Caminho para o arquivo de imagem (opcional)
+    `data_evento` DATE NOT NULL,               -- Data específica do evento (formato YYYY-MM-DD)
+    `local_evento` VARCHAR(255) NOT NULL,      -- Local onde o evento ocorrerá
+    `descricao` TEXT NOT NULL,                 -- Descrição longa do evento
+    `programacao` JSON DEFAULT NULL,           -- Armazena a programação como uma string JSON (Array de atividades)
+    
+    -- Status e Rastreamento
+    `approved` TINYINT(1) NOT NULL DEFAULT 0,  -- Flag de aprovação: 0 (Pendente/Não Aprovado), 1 (Aprovado)
+    `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP, -- Data e hora de criação/submissão do registro
+    
+    -- Relacionamento com o Usuário
+    `usuario_id` INT UNSIGNED DEFAULT NULL,    -- ID do usuário que submeteu o evento (chave estrangeira potencial)
+    
+    -- Definição de Chaves
+    PRIMARY KEY (`id`),                        -- Define 'id' como a chave primária da tabela
+    KEY `idx_usuario` (`usuario_id`)           -- Cria um índice na coluna 'usuario_id' para otimizar buscas e joins
+    
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci; 
+-- Definições de Engine e Encoding (padrões modernos, suportam emojis e caracteres especiais)

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+        // Carrega o CSS com cache-busting (desenvolvimento)
+        (function(){
+            var l = document.createElement('link');
+            l.rel = 'stylesheet';
+            l.href = '../css/base.css?v=' + Date.now();
+            document.head.appendChild(l);
+        })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <title>Nome do ev - Detalhes do Evento</title>
+</head>
+<body>
+    <header class="menu">
+        <div class="logo">
+            <a href="../index.html"><img src="../images/logotipoo.png.png" alt="Logotipo do site"></a>
+        </div>
+        <!-- auth removed: Login button intentionally removed per request -->
+    </header>
+
+    <main class="container">
+        <section class="evento">
+            <h1>Nome do ev</h1>
+
+            <div class="evento-content">
+                <img src="../images/exp-evento1.png" alt="Nome do ev" class="evento-imagem">
+
+                <div class="descricao">
+                    <h2>Sobre o Evento</h2>
+                    <p>Descrição do evento - Nome do ev (3).</p>
+
+                    <h2>Programação</h2>
+                    <ul>
+                        <li>Atividade A</li>
+                        <li>Atividade B</li>
+                    </ul>
+
+                    <div class="btn-center">
+                        <a class="voltar-btn" href="../index.html">Voltar ao início</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="rodape">&copy; 2025 - Seu Site</footer>
+
+</body>
+</html>

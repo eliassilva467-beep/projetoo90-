@@ -1,0 +1,177 @@
+[
+    {
+        "imagem": "..\/images\/uploads\/1762180505_1ddec0535ec0.jpg",
+        "data": "2026-03-29",
+        "local": "Vila clara",
+        "descricao": "Evento sobre a comunidade",
+        "programacao": [
+            "palestras",
+            "ensaios",
+            "brinquedos"
+        ],
+        "created_at": "2025-11-03T15:35:05+01:00"
+    },
+    {
+        "imagem": "..\/images\/uploads\/1762182303_5e04007e9a87.jpg",
+        "data": "2026-10-10",
+        "local": "são paulo",
+        "descricao": "sssssssssss",
+        "programacao": [
+            "ssssssssss"
+        ],
+        "created_at": "2025-11-03T16:05:03+01:00"
+    },
+    {
+        "imagem": "..\/images\/uploads\/1762183113_5ae20f977da8.jpg",
+        "data": "2020-10-10",
+        "local": "2020",
+        "descricao": "eded",
+        "programacao": [
+            "ede",
+            "eee",
+            "e",
+            "ee"
+        ],
+        "created_at": "2025-11-03T16:18:33+01:00"
+    },
+    {
+        "imagem": "..\/images\/uploads\/1762183774_c342d9ac8328.jpg",
+        "data": "2028-02-10",
+        "local": "ww",
+        "descricao": "ww",
+        "programacao": [
+            "www",
+            "w",
+            "w",
+            "w"
+        ],
+        "created_at": "2025-11-03T16:29:34+01:00"
+    },
+    {
+        "imagem": "..\/images\/uploads\/1762184292_30d696a4850e.jpg",
+        "data": "2026-03-30",
+        "local": "Rio de janeiro",
+        "descricao": "workshop de beleza",
+        "programacao": [
+            "manicure",
+            "maquiadora"
+        ],
+        "created_at": "2025-11-03T16:38:12+01:00"
+    },
+    {
+        "imagem": "..\/images\/uploads\/1762186054_b7ee5ff7687c.jpg",
+        "data": "2020-02-20",
+        "local": "recife",
+        "descricao": "wwwwwwwwww",
+        "programacao": [
+            "wwwww",
+            "wwww",
+            "www"
+        ],
+        "created_at": "2025-11-03T17:07:34+01:00"
+    },
+    {
+        "imagem": "..\/images\/uploads\/1762301955_2f4a497989f1.jpg",
+        "data": "2020-04-01",
+        "local": "Rio de janeiro",
+        "descricao": "jogo do Corinthians",
+        "programacao": [
+            "Pré jogo"
+        ],
+        "created_at": "2025-11-05T01:19:15+01:00"
+    },
+    {
+        "imagem": "..\/images\/uploads\/1762302010_eec15cf6460b.jpg",
+        "data": "2020-04-01",
+        "local": "Rio de janeiro",
+        "descricao": "jogo do Corinthians",
+        "programacao": [
+            "Pré jogo",
+            "escalações",
+            "hino nacional"
+        ],
+        "created_at": "2025-11-05T01:20:10+01:00"
+    },
+    {
+        "imagem": "..\/images\/uploads\/1762304398_e9e4cb716ff7.jpg",
+        "data": "2026-10-31",
+        "local": "WeWork - Murumbi",
+        "descricao": "Noite mais assustadora de 2026",
+        "programacao": [
+            "All Incluse",
+            "Concurso de melhor fantasia",
+            "Caça as Bruxas"
+        ],
+        "created_at": "2025-11-05T01:59:58+01:00"
+    },
+    {
+        "imagem": "..\/images\/uploads\/1762305515_faabb6e5f30a.png",
+        "data": "2025-11-24",
+        "local": "São Paulo",
+        "descricao": "Homenow",
+        "programacao": [
+            "Cadeiras de escritorio",
+            "Mesas",
+            "banquetas"
+        ],
+        "created_at": "2025-11-05T02:18:35+01:00"
+    },
+    {
+        "imagem": "..\/images\/uploads\/1762394244_6310b8c55dfa.jpg",
+        "data": "2028-01-01",
+        "local": "Para",
+        "descricao": "exemplo",
+        "programacao": [
+            "5555",
+            "55555",
+            "66666"
+        ],
+        "created_at": "2025-11-06T02:57:24+01:00"
+    },
+    {
+        "imagem": "..\/images\/uploads\/1762471283_7994120529a7.jpg",
+        "data": "2026-04-04",
+        "local": "Rio de janeiro",
+        "descricao": "exemplo",
+        "programacao": [
+            "fffff",
+            "ggggg",
+            "ggggg"
+        ],
+        "created_at": "2025-11-07T00:21:23+01:00"
+    },
+    {
+        "imagem": "..\/images\/uploads\/1762474075_2434ef042e71.png",
+        "data": "1111-11-11",
+        "local": "111111",
+        "descricao": "111111",
+        "programacao": [
+            "11111111111"
+        ],
+        "created_at": "2025-11-07T01:07:55+01:00"
+    },
+    {
+        "imagem": "..\/images\/uploads\/1762738716_9105c7d6d820.png",
+        "data": "2025-12-20",
+        "local": "Recife",
+        "descricao": "Event",
+        "programacao": [
+            "inauguração",
+            "dados financeiros",
+            "novos parceiros"
+        ],
+        "created_at": "2025-11-10T02:38:36+01:00"
+    },
+    {
+        "imagem": "..\/images\/uploads\/1762739569_6c8468553d97.png",
+        "data": "2025-12-31",
+        "local": "Santos - SP",
+        "descricao": "réveillon",
+        "programacao": [
+            "fogos de artificio",
+            "beira mar",
+            "open bar"
+        ],
+        "created_at": "2025-11-10T02:52:49+01:00"
+    }
+]

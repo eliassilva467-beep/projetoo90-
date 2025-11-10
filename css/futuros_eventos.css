@@ -1,0 +1,195 @@
+/* Estilos específicos para a página de futuros eventos */
+
+/* Estilos para a página Quem somos */
+.quem-somos-content h2 {
+    margin-bottom: 15px;
+    color: #520baf;
+    font-size: 1.5em;
+}
+
+.quem-somos-content ul {
+    margin-left: 1.5em;  /* alinha com o h2 */
+    padding-left: 0;
+}
+
+.quem-somos-content li {
+    margin-bottom: 10px;
+    list-style-type: disc;
+    color: #0f0f0fff;
+}
+
+body {
+    background: linear-gradient(135deg, #09f33048 0%, #6a0dadd5 80%);
+    background-attachment: fixed;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.page-title {
+    text-align: center;
+    color: #ffffff;
+    margin: 80px 0 40px; /* espaço superior para não ficar embaixo da logo fixa */
+    font-size: 2em;
+    font-weight: 600;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+/* Menu / logo fixa no canto superior esquerdo */
+.menu {
+    position: fixed;
+    top: 18px;
+    left: 45px;
+    z-index: 1000;
+}
+
+.menu .logo img {
+    height: 48px;
+    width: auto;
+    display: block;
+    transition: transform 0.2s ease;
+}
+
+.menu .logo img:hover {
+    transform: scale(1.03);
+}
+
+/* Removido o container branco */
+
+.eventos-preview {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, 150px);
+    grid-auto-rows: 1fr; /* faz as linhas terem altura igual */
+    gap: 12px;
+    margin-bottom: 20px;
+    justify-content: center;
+    margin-left: auto;
+    margin-right: auto;
+    max-width: 800px;
+    padding: 0 20px;
+}
+
+.evento-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: 150px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    background-color: #f5f5f5;
+    text-decoration: none;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    cursor: pointer;
+    border-radius: 8px;
+    /* garantir que cada card preencha a célula do grid e tenha altura mínima */
+    height: 100%;
+    min-height: 320px;
+    overflow: hidden;
+}
+
+.card-main {
+    /* ocupa o espaço disponível, empurrando o rodapé/programacao para baixo */
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+}
+
+.card-foot {
+    /* fica no final do card */
+    margin-top: 8px;
+}
+
+.evento-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.evento-card img {
+    width: 100%;
+    height: 100px;
+    object-fit: cover;
+    display: block;
+}
+
+.evento-card h3 {
+    color: #5415a5c0;
+    padding: 8px 10px 4px 10px;
+    margin: 0;
+    font-size: 0.95em;
+    width: 100%;
+}
+
+/* garantir que os parágrafos dentro dos cards quebrem linhas e sejam visíveis */
+.evento-card p {
+    white-space: normal;
+    display: block;
+    padding: 0 10px 12px 10px;
+    color: #444;
+    font-size: 0.9em;
+}
+
+.programacao {
+    padding: 0 10px 12px 10px;
+}
+.programacao strong {
+    display: block;
+    margin-bottom: 6px;
+    color: #520baf96;
+    font-size: 0.95em;
+}
+.programacao ul {
+    margin: 0;
+    padding-left: 18px;
+}
+.programacao li {
+    font-size: 0.85em;
+    color: #333;
+    margin-bottom: 4px;
+}
+
+.evento-card .local {
+    color: #333;
+    padding: 0 10px 6px;
+    margin: 0;
+    font-size: 0.88em;
+    width: 100%;
+}
+
+.evento-card .data {
+    color: #54585480;
+    padding: 0 12px 8px;
+    margin: 0;
+    font-weight: bold;
+    font-size: 0.9em;
+}
+
+.voltar-btn {
+    display: inline-block;
+    background-color: #520baf;
+    color: white;
+    padding: 10px 25px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    margin: 20px 0;
+    box-shadow: 0 3px 6px rgba(82, 11, 175, 0.2);
+}
+
+.voltar-btn:hover {
+    background-color: #3f0885; /* Roxo mais escuro */
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(82, 11, 175, 0.3);
+}
+
+.btn-center {
+    text-align: center;
+    margin: 60px 0 2px 0; /* 60px do topo e 2px do rodapé */
+}
+
+.rodape {
+    text-align: center;
+    color: #ffffff;
+    padding: 20px;
+    margin-top: auto;
+    background-color: rgba(0, 0, 0, 0.1);
+}

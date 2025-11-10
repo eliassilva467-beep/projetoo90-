@@ -1,0 +1,483 @@
+<!-- elias.html -->
+<!-- xxxxxxxxxx -->
+<!-- xxxxxxxxxx -->
+<!-- xxxxxxxxxx -->
+<!-- xxxxxxxxxx -->
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+        // Carrega o CSS com cache-busting (desenvolvimento)
+        (function(){
+            var l = document.createElement('link');
+            l.rel = 'stylesheet';
+            l.href = '../css/base.css?v=' + Date.now();
+            document.head.appendChild(l);
+        })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <title>Elias - Detalhes do Evento</title>
+</head>
+<body>
+    <header class="menu">
+        <div class="logo">
+            <a href="../index.html"><img src="../images/logotipoo.png.png" alt="Logotipo do site"></a>
+        </div>
+        <!-- auth removed: Login button intentionally removed per request -->
+    </header>
+
+    <main class="container">
+        <section class="evento">
+            <h1>Eliasss</h1>
+
+            <div class="evento-content">
+                <img src="../images/exp-evento1.png" alt="Elias" class="evento-imagem">
+
+                <div class="descricao">
+                    <h2>Sobre o Evento</h2>
+                    <p>Evento do Elias.</p>
+
+                    <h2>Programação</h2>
+                    <ul>
+                        <li>Atividade 1</li>
+                        <li>Atividade 2</li>
+                    </ul>
+
+                    <div class="btn-center">
+                        <a class="voltar-btn" href="../index.html">Voltar ao início</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="rodape">&copy; 2025 - Seu Site</footer>
+
+</body>
+</html>
+
+
+//  Evento.php 
+//  xxxxxxxxxx
+//  xxxxxxxxxx 
+//  xxxxxxxxxx 
+//  xxxxxxxxxx 
+
+<?php
+session_start();
+
+// Função para limpar e validar o ID do evento
+function sanitizeEventId($id) {
+    return preg_replace('/[^a-z0-9-]/', '', strtolower($id));
+}
+
+// Pegar o ID do evento da URL
+$eventId = isset($_GET['id']) ? sanitizeEventId($_GET['id']) : '';
+
+// Array com informações dos eventos (isso poderia vir de um banco de dados)
+$eventos = [
+    'novembro-azul' => [
+        'titulo' => 'Novembro Azul',
+        'data' => '05/11/2025',
+        'local' => 'São Paulo',
+        'imagem' => 'ev1.png',
+        'descricao' => 'O Novembro Azul é uma campanha de conscientização realizada por diversas entidades no mês de novembro dirigida à sociedade e, em especial, aos homens, para conscientização a respeito de doenças masculinas, com ênfase na prevenção e no diagnóstico precoce do câncer de próstata.',
+        'programacao' => [
+            'Palestras com especialistas',
+            'Exames preventivos',
+            'Orientação sobre saúde masculina',
+            'Atividades educativas'
+        ]
+    ],
+    // Adicione mais eventos aqui
+    'nome-do-ev-1' => [
+        'titulo' => 'Nome do ev',
+        'data' => '20/10/2025',
+        'local' => 'São Paulo',
+        'imagem' => 'exp-evento1.png',
+        'descricao' => 'Descrição do evento - Nome do ev (1).',
+        'programacao' => [
+            'Atividade A',
+            'Atividade B'
+        ]
+    ],
+    'nome-do-ev-2' => [
+        'titulo' => 'Nome do ev',
+        'data' => '20/10/2025',
+        'local' => 'São Paulo',
+        'imagem' => 'exp-evento1.png',
+        'descricao' => 'Descrição do evento - Nome do ev (2).',
+        'programacao' => [
+            'Atividade A',
+            'Atividade B'
+        ]
+    ],
+    'nome-do-ev-3' => [
+        'titulo' => 'Nome do ev',
+        'data' => '20/10/2025',
+        'local' => 'São Paulo',
+        'imagem' => 'exp-evento1.png',
+        'descricao' => 'Descrição do evento - Nome do ev (3).',
+        'programacao' => [
+            'Atividade A',
+            'Atividade B'
+        ]
+    ],
+    'nome-do-ev-4' => [
+        'titulo' => 'Nome do ev',
+        'data' => '20/10/2025',
+        'local' => 'São Paulo',
+        'imagem' => 'exp-evento1.png',
+        'descricao' => 'Descrição do evento - Nome do ev (4).',
+        'programacao' => [
+            'Atividade A',
+            'Atividade B'
+        ]
+    ],
+    'nome-do-ev-5' => [
+        'titulo' => 'Nome do ev',
+        'data' => '20/10/2025',
+        'local' => 'São Paulo',
+        'imagem' => 'exp-evento1.png',
+        'descricao' => 'Descrição do evento - Nome do ev (5).',
+        'programacao' => [
+            'Atividade A',
+            'Atividade B'
+        ]
+    ],
+    'nome-do-ev-6' => [
+        'titulo' => 'Nome do ev (2)',
+        'data' => '20/10/2025',
+        'local' => 'São Paulo',
+        'imagem' => 'exp-evento2.png',
+        'descricao' => 'Descrição do evento - Nome do ev (6).',
+        'programacao' => [
+            'Palestra X',
+            'Oficina Y'
+        ]
+    ],
+    'elias' => [
+        'titulo' => 'Eliass',
+        'data' => '10/10/10',
+        'local' => 'São Paulo',
+        'imagem' => 'exp-evento1.png',
+        'descricao' => 'Evento do Elias.',
+        'programacao' => [
+            'Atividade 1',
+            'Atividade 2'
+        ]
+    ],
+];
+
+// Verificar se o evento existe
+$evento = isset($eventos[$eventId]) ? $eventos[$eventId] : null;
+
+// Se o evento não existir, redirecionar para a página inicial
+if (!$evento) {
+    header('Location: ../index.php');
+    exit;
+}
+?>
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+    <link rel="stylesheet" href="../css/base.css?v=<?php echo filemtime('../css/base.css'); ?>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cabin:ital,wght@0,400..700;1,400..700&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+    <title><?php echo htmlspecialchars($evento['titulo']); ?> - Detalhes do Evento</title>
+</head>
+<body>
+    <header class="menu">
+        <div class="logo">
+            <a href="../index.php"><img src="../images/logotipoo.png.png" alt="Logotipo do site"></a>
+        </div>
+        <div id="auth-area" style="margin-left:auto;">
+            <?php if (isset($_SESSION['username'])): ?>
+                <span style="color:#fff;margin-right:8px">Olá, <?php echo htmlspecialchars($_SESSION['username']); ?></span>
+                <a href="../php/logout.php"><button>Sair</button></a>
+            <?php endif; ?>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="evento">
+            <h1><?php echo htmlspecialchars($evento['titulo']); ?></h1>
+
+            <div class="evento-content">
+                <img src="../images/<?php echo htmlspecialchars($evento['imagem']); ?>" alt="<?php echo htmlspecialchars($evento['titulo']); ?>" class="evento-imagem">
+
+                <div class="descricao">
+                    <h2>Detalhes</h2>
+                    <p><strong>Data:</strong> <?php echo htmlspecialchars($evento['data']); ?></p>
+                    <p><strong>Local:</strong> <?php echo htmlspecialchars($evento['local']); ?></p>
+
+                    <h2>Sobre o Evento</h2>
+                    <p><?php echo nl2br(htmlspecialchars($evento['descricao'])); ?></p>
+
+                    <?php if (!empty($evento['programacao'])): ?>
+                    <h2>Programação</h2>
+                    <ul>
+                        <?php foreach ($evento['programacao'] as $item): ?>
+                            <li><?php echo htmlspecialchars($item); ?></li>
+                        <?php endforeach; ?>
+                    </ul>
+                    <?php endif; ?>
+
+                    
+                    <div class="btn-center">
+                        <a class="voltar-btn" href="../index.php">Voltar ao início</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="rodape"><p>💜💚 Todos os direitos reservados — 2025</p>
+</body>
+</html>
+
+
+
+
+//  futuros_eventos.php 
+//  xxxxxxxxxx
+//  xxxxxxxxxx 
+//  xxxxxxxxxx 
+//  xxxxxxxxxx 
+
+<?php
+require '../php/conexao.php';
+
+// Detecta quais colunas de aprovação existem e monta a query adequadamente.
+$cols = $pdo->query("SHOW COLUMNS FROM eventos")->fetchAll(PDO::FETCH_ASSOC);
+$hasAprovado = false;
+$hasApproved = false;
+foreach ($cols as $c) {
+    if ($c['Field'] === 'aprovado') $hasAprovado = true;
+    if ($c['Field'] === 'approved') $hasApproved = true;
+}
+
+if ($hasAprovado && $hasApproved) {
+    $sql = "SELECT * FROM eventos WHERE aprovado = 1 OR approved = 1 ORDER BY data_evento ASC";
+} elseif ($hasAprovado) {
+    $sql = "SELECT * FROM eventos WHERE aprovado = 1 ORDER BY data_evento ASC";
+} elseif ($hasApproved) {
+    $sql = "SELECT * FROM eventos WHERE approved = 1 ORDER BY data_evento ASC";
+} else {
+    $sql = "SELECT * FROM eventos ORDER BY data_evento ASC";
+}
+$stmt = $pdo->prepare($sql);
+$stmt->execute();
+$eventos = $stmt->fetchAll(PDO::FETCH_ASSOC);
+?>
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Futuros Eventos</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/futuros_eventos.css?v=<?php echo file_exists(__DIR__.'/../css/futuros_eventos.css') ? filemtime(__DIR__.'/../css/futuros_eventos.css') : time(); ?>">
+</head>
+<body>
+    <nav class="menu">
+        <a href="../index.php" class="logo">
+            <img src="../images/logotipoo.png.png" alt="Logo do site">
+        </a>
+    </nav>
+
+    <h1 class="page-title">Futuros Eventos</h1>
+
+    <div class="eventos-preview">
+        <?php foreach ($eventos as $evento): ?>
+            <div class="evento-card">
+                <?php if ($evento['imagem']): ?>
+                    <img src="<?php echo htmlspecialchars($evento['imagem']); ?>" alt="Imagem do evento">
+                <?php endif; ?>
+                <h3><?php echo htmlspecialchars(isset($evento['titulo']) && $evento['titulo'] !== '' ? $evento['titulo'] : (isset($evento['descricao']) && $evento['descricao'] !== '' ? $evento['descricao'] : (isset($evento['local_evento']) ? $evento['local_evento'] : 'Evento'))); ?></h3>
+                <?php if (!empty($evento['local_evento'])): ?>
+                    <p class="local">Local: <?php echo htmlspecialchars($evento['local_evento']); ?></p>
+                <?php endif; ?>
+                <p class="data">Data: <?php echo date('d/m/Y', strtotime($evento['data_evento'])); ?></p>
+
+                <?php if (!empty($evento['programacao'])): ?>
+                    <?php
+                        $prog = $evento['programacao'];
+                        $items = [];
+                        // tenta decodificar JSON
+                        $decoded = json_decode($prog, true);
+                        if (is_array($decoded)) {
+                            $items = $decoded;
+                        } else {
+                            // divide por quebras de linha, vírgulas ou ponto-e-vírgula
+                            $items = preg_split('/\r\n|\r|\n|,|;/', $prog);
+                        }
+                    ?>
+                    <?php if (!empty($items)): ?>
+                        <div class="programacao">
+                            <strong>Programação:</strong>
+                            <ul>
+                                <?php foreach ($items as $it): ?>
+                                    <?php $it = trim($it); if ($it === '') continue; ?>
+                                    <li><?php echo htmlspecialchars($it); ?></li>
+                                <?php endforeach; ?>
+                            </ul>
+                        </div>
+                    <?php endif; ?>
+                <?php endif; ?>
+            </div>
+        <?php endforeach; ?>
+        
+        <?php if (empty($eventos)): ?>
+            <p style="text-align: center; grid-column: 1 / -1;">Nenhum evento futuro disponível no momento.</p>
+        <?php endif; ?>
+    </div>
+
+    <div class="btn-center">
+        <a href="../index.php" class="voltar-btn">Voltar para Página Principal</a>
+    </div>
+
+    <footer class="rodape">
+        <p>💜💚 Todos os direitos reservados — 2025</p>
+    </footer>
+</body>
+</html>
+
+
+
+
+//  list.php 
+//  xxxxxxxxxx
+//  xxxxxxxxxx 
+//  xxxxxxxxxx 
+//  xxxxxxxxxx 
+
+
+<?php
+// Lista pública de eventos aprovados
+session_start();
+require_once __DIR__ . '/../php/conexao.php';
+
+try {
+    $stmt = $pdo->query('SELECT * FROM eventos WHERE approved = 1 ORDER BY data_evento ASC');
+    $events = $stmt->fetchAll();
+} catch (\Throwable $e) {
+    $events = [];
+}
+?>
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <link rel="stylesheet" href="../css/base.css">
+    <title>Eventos - Lista</title>
+</head>
+<body>
+    <header class="menu">
+        <div class="logo"><a href="../index.php"><img src="../images/logotipoo.png.png" alt="logo"></a></div>
+    </header>
+    <main class="container" style="margin-top:80px">
+        <h1>Eventos Aprovados</h1>
+        <?php if (empty($events)): ?>
+            <p>Não há eventos aprovados no momento.</p>
+        <?php endif; ?>
+
+        <?php foreach ($events as $ev): ?>
+            <article class="evento-content" style="margin-bottom:20px; background:#fff; padding:18px; border-radius:12px; box-shadow:0 10px 30px rgba(0,0,0,0.08);">
+                <h2><?php echo htmlspecialchars($ev['local_evento']); ?> — <?php echo htmlspecialchars($ev['data_evento']); ?></h2>
+                <?php if (!empty($ev['imagem'])): ?>
+                    <img src="<?php echo htmlspecialchars($ev['imagem']); ?>" alt="img" style="max-width:360px; display:block; margin:8px 0; border-radius:8px;">
+                <?php endif; ?>
+                <p><?php echo nl2br(htmlspecialchars($ev['descricao'])); ?></p>
+                <?php if (!empty($ev['programacao'])): ?>
+                    <h3>Programação</h3>
+                    <ul>
+                    <?php foreach (json_decode($ev['programacao'], true) ?: [] as $it): ?>
+                        <li><?php echo htmlspecialchars($it); ?></li>
+                    <?php endforeach; ?>
+                    </ul>
+                <?php endif; ?>
+            </article>
+        <?php endforeach; ?>
+    </main>
+</body>
+</html>
+
+
+
+<!-- nome-do-evento-ev1.html -->
+<!-- xxxxxxxxxx -->
+<!-- xxxxxxxxxx -->
+<!-- xxxxxxxxxx -->
+<!-- xxxxxxxxxx -->
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+        // Carrega o CSS com cache-busting (desenvolvimento)
+        (function(){
+            var l = document.createElement('link');
+            l.rel = 'stylesheet';
+            l.href = '../css/base.css?v=' + Date.now();
+            document.head.appendChild(l);
+        })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <title>Nome do ev - Detalhes do Evento</title>
+</head>
+<body>
+    <header class="menu">
+        <div class="logo">
+            <a href="../index.html"><img src="../images/logotipoo.png.png" alt="Logotipo do site"></a>
+        </div>
+        <!-- auth removed: Login button intentionally removed per request -->
+    </header>
+
+    <main class="container">
+        <section class="evento">
+            <h1>Nome do ev</h1>
+
+            <div class="evento-content">
+                <img src="../images/exp-evento1.png" alt="Nome do ev" class="evento-imagem">
+
+                <div class="descricao">
+                    <h2>Sobre o Evento</h2>
+                    <p>Descrição do evento - Nome do ev (1).</p>
+
+                    <h2>Programação</h2>
+                    <ul>
+                        <li>Atividade A</li>
+                        <li>Atividade B</li>
+                    </ul>
+
+                    <div class="btn-center">
+                        <a class="voltar-btn" href="../index.html">Voltar ao início</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="rodape">&copy; 2025 - Seu Site</footer>
+
+</body>
+</html>
+
+
+

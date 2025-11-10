@@ -1,0 +1,595 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+
+}
+
+/* Body: reservado espaço no topo para o header fixo
+   padding-top sincroniza com a altura do header para evitar sobreposição do conteúdo */
+body{
+    background-color: #ffffff;
+    /* espaço superior ajustado para o header fixo reduzido */
+    padding-top: 52px;
+}
+
+/* Estilos para as páginas de detalhes do evento */
+.evento-detalhes {
+    padding: 40px 0;
+}
+
+
+/* (removed accidental duplicate/scattered rules) */
+
+
+.evento-descricao h3 {
+    color: #444;
+    font-size: 1.4em;
+    margin: 25px 0 15px;
+}
+
+.evento-descricao p {
+    color: #666;
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+.evento-descricao ul {
+    list-style-position: inside;
+    margin-left: 20px;
+    color: #666;
+}
+
+.evento-descricao ul li {
+    margin-bottom: 8px;
+}
+
+.interface{
+    max-width: 80%;
+    margin: 0 auto;
+}
+
+header .btn-contato button, .hero-site button{
+    font-size: 18px;
+    background-color: transparent;
+    border: 2px solid #2cc50d;
+    cursor: pointer;
+    transition: .5s;
+}
+
+/* Estilo do header*/
+
+/* Header principal: barra fixa no topo, reduzida em altura para um layout compacto
+   Usamos position:fixed para mante-la sempre visível; z-index alto para ficar acima do conteúdo */
+header{
+    width: 100%;
+    padding: 8px 0; /* reduz ainda mais a altura da barra */
+    position: fixed !important;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 9999; /* garante que o header fique acima do conteúdo durante o scroll */
+}
+
+/* regra específica e bem seletiva para forçar o header a ficar fixo */
+/* Seletor específico #site-header: regras de fallback/força para garantir comportamento
+   - fundo semi-transparente para cobrir o conteúdo ao rolar
+   - box-shadow sutil para separar do conteúdo */
+#site-header{
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    z-index: 100000 !important;
+    background: rgba(255,255,255,0.98); /* fundo leve para cobrir conteúdo ao rolar */
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+header .interface{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    
+}
+
+header .logo img{
+    max-width: 64px; /* logo reduzido para combinar com a barra menor */
+}
+
+header .menu-desktop nav ul{
+    list-style: none;
+}
+
+/* Menu de navegação: espaçamento entre itens controlado para manter legibilidade
+   e permitir alinhamento próximo à área de autenticação */
+header .menu-desktop nav ul li{
+    display: inline-block;
+    margin: 0 22px; /* reduz espaço entre itens para caber próximo ao login */
+}
+
+/* posiciona o menu próximo ao botão de login sem encostar nele */
+/* Posicionamento do menu-desktop: usa margin-left:auto para empurrar o menu
+   para a direita (logo permanece à esquerda). margin-right cria espaçamento
+   seguro até o botão de login/área de autenticação. */
+header .menu-desktop{
+    margin-left: auto; /* empurra o menu para a direita, deixando a logo à esquerda */
+    margin-right: 48px; /* aumenta distância até o botão/login para evitar ficar muito próximo */
+}
+
+/* garante um espaçamento maior entre o menu e a área de autenticação */
+/* Área de autenticação (login/Olá): espaço adicional à esquerda para não colar no menu */
+header .btn-contato{
+    margin-left: 24px;
+}
+
+header .menu-desktop nav ul li a{
+    color: #298a32d3;
+    text-decoration: none;
+    display: inline-block;
+    transition: .2s;
+}
+
+.menu-desktop nav a:hover{
+    transform: scale(1.05);
+}
+
+/* Aplica o mesmo efeito de scale do menu no link "Saiba mais sobre nós" */
+.footer-about a {
+    color: #4e087c; /* Mantém a cor roxa original */
+    text-decoration: none;
+    display: inline-block;
+    transition: .2s;
+}
+
+.footer-about a:hover {
+    transform: scale(1.05);
+    color: #298a32d3; /* Muda para verde ao passar o mouse */
+}
+
+header .btn-contato button{
+    width: 80px;
+    height: 30px;
+}
+
+
+
+header .btn-contato button:hover, .hero-site button:hover{
+    background-color: #520baf;
+    color: #2cc50d;
+}
+
+/* Estilo do hero*/
+
+/* Hero (área principal): controla altura, imagem de fundo e espaçamento
+   margin-top deixa o bloco um pouco abaixo do header fixo para boa separação visual */
+section.hero-site{
+    height: 98vh;
+    background-image: url(../images/planodefundo.png);
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    color: #4e087c;
+    margin-top: 50px; /* leve aumento para posicionar o título um pouco mais abaixo */
+}
+
+.hero-site .interface{
+    display: flex;
+    align-items: flex-start; /* posiciona o conteúdo no topo do hero */
+    height: 100%;
+    padding-top: 28px; /* reduzido para manter equilíbrio visual */
+}
+
+.hero-site .txt-hero h1{
+    font-size: 40px;
+    line-height: 70px;
+    font-weight: 200;
+}
+
+.hero-site .txt-hero h1 span{
+    display: block;
+    font-weight: 800;
+    margin-top: -30px;
+}
+
+.hero-site .txt-hero p{
+    font-size: 25px;
+    font-weight: 300;
+    margin: 20px 0;
+}
+
+.hero-site .txt-hero p span{
+    display: block;
+}
+
+.hero-site button{
+    width: 220px;
+    height: 60px;
+    font-size: 20px;
+}
+
+/* Estilo das vantangens */
+
+section.vantagens{
+    padding: 80px 0;
+}
+
+.vantagens .itens-container{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10%;
+    margin-bottom: -80px;
+}
+
+.vantagens .itens-container .img-itens img{
+    max-width: 420px;
+}
+
+.img-itens.img-2 img { max-width: 42px; } /* padrão / segunda imagem */
+
+
+.vantagens .itens-container .txt-itens h3{
+    font-size: 35px;
+    line-height: 50px;
+    margin-bottom: 20px;
+    color: #069c0677;
+}
+
+.itens-container .txt-itens h3 span{
+    font-weight: 200;
+    color: #4e087c;
+    
+    
+}
+.vantagens .itens-container .txt-itens p{
+    font-size: 18px;
+    line-height: 25px;
+    font-weight: 300;
+}
+
+/*estilos de pesquisas */
+
+.item{
+    display: flex;
+    gap: 16px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    flex-wrap: nowrap;
+    scroll-snap-type: x mandatory;
+    margin-top: 55px;
+    margin-bottom: 20px;
+
+    /* === INÍCIO DO CÓDIGO PARA ESCONDER A BARRA === */
+    -ms-overflow-style: none;  /* IE and Edge Legacy */
+    scrollbar-width: none;  /* Firefox */
+}
+
+/* Chrome, Edge, Safari (Webkit) */
+.item::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+}
+/* === FIM DO CÓDIGO PARA ESCONDER A BARRA === */
+
+
+
+
+.item-card{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: 150px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    background-color: #f5f5f5;
+    text-decoration: none;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    cursor: pointer;
+}
+
+.item-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+
+.input-group{
+display: flex;
+align-items: center;
+background-color: #520baf;
+padding: 4px 8px;
+border-radius: 24px;
+gap: 6px;
+width: 300px;
+}
+
+.input-icon{
+display: flex;
+align-items: center;
+justify-content: center;
+border-radius: 100%;
+display: flex;
+min-width: 32px;
+min-height: 32px;
+background-color: #0b9b1e;
+color: #ffffff;
+}
+
+.input-field:focus{
+outline: none;
+}
+
+.input-field{
+width: 100%;
+border: none;
+background-color: transparent;
+color: #ffffff;
+}
+
+
+
+.item-imagem{
+max-width: 150px;
+height: 180px;
+}
+
+.item-imagem img{
+max-width: 150px;
+height: 150px;
+object-fit: cover;
+border-radius: 5px;
+
+}
+
+.item-title{
+font-size: 18px;
+color: #4e087c;
+margin-top: 8px;
+margin-left: 5px;
+}
+
+.item-data{
+font-size: 12px;
+margin-top: -20px;
+color: #666;
+margin-left: 2px;
+}
+
+.item-local{
+font-size: 12px;
+color: #666;
+margin-top: 10px;
+max-width: 50%;
+margin-left: 2px;
+}
+
+
+
+/* 1. O novo container pai deve ser RELATIVO */
+.carousel-wrapper {
+    position: relative;
+    /* Adicione margem se necessário para separação */
+    margin-top: 20px; 
+}
+
+/* 2. O botão deve ser ABSOLUTO para flutuar */
+.scroll-button {
+    position: absolute;
+    margin-top: -85px;
+    top: 60px; /* Centraliza verticalmente */
+    z-index: 10; /* Garante que fique acima dos itens */
+    transform: translateY(-50%);
+    /* Estilos Visuais */
+    background-color: rgba(82, 11, 175, 0.8); 
+    color: white;
+    border: none;
+    border-radius: 50%; 
+    width: 25px;
+    height: 25px;
+    font-size: 20px;
+    cursor: pointer;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    transition: background-color 0.3s;
+    
+}
+
+/* Posicionamento à Direita */
+.scroll-button.right {
+    right: 10px; 
+}
+
+/* NOVO: Posicionamento Específico para o botão da Esquerda */
+.scroll-button.left {
+    left: 10px; /* Distância da borda esquerda do container */
+}
+
+/* Opcional: Efeito hover */
+.scroll-button:hover {
+    background-color: #520baf;
+}
+
+/**/
+.no-results-card {
+    /* Garante que o card ocupe o espaço de um item normal */
+    width: 150px; /* Ajuste para o dobro do tamanho se desejar mais destaque */
+    text-align: center;
+    background-color: #ffff; /* Cor de fundo suave para aviso */
+    border: 2px solid #e20a0a; /* Borda de destaque */
+    border-radius: 5px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    display: none;
+}
+
+.no-results-content {
+    font-size: 20px;
+    font-weight: bold;
+    color: #ce2222;
+}
+
+.no-results-content p {
+    font-size: 14px;
+    font-weight: normal;
+    color: #666;
+    margin-top: 10px;
+}
+
+
+.no-results-content h3 {
+    /* Título principal */
+    font-size: 15px;
+    color: #343a40; /* Cor de texto escuro */
+    margin: 5px 0;
+
+    
+}
+
+.no-results-content h3 span{
+    display: block;
+    font-weight: 800;
+}
+
+
+.fa-folder-open{
+    color: #1061bd;
+    
+}
+
+/* ================== RODAPÉ ================== */
+.site-footer{
+    position: relative; /* garante que .footer-bg seja posicionado dentro do footer */
+    overflow: hidden;
+    background-color: rgb(255, 255, 255);
+    padding: 34px 0;
+    margin-top: 40px;
+}
+.site-footer .footer-inner{
+    display: flex;
+    align-items: flex-start;
+    justify-content: center; /* centraliza as colunas no container */
+    gap: 40px; /* espaço entre as colunas quando centralizadas */
+}
+.site-footer .footer-left p{
+    color: #666;
+    font-size: 14px;
+    margin-top: 8px;
+}
+.footer-links a{
+    margin-right: 16px;
+    color: #4e087c;
+    text-decoration: none;
+    font-weight: 500;
+}
+.footer-links a:hover{
+    text-decoration: underline;
+}
+.footer-social a{
+    margin-left: 8px;
+    color: #4e087c;
+    font-size: 18px;
+}
+
+@media (max-width: 900px){
+    .site-footer .footer-inner{
+        flex-direction: column;
+        text-align: center;
+    }
+    .footer-links{ margin-top: 12px; }
+    .footer-social{ margin-top: 8px; }
+}
+
+/* Estilos detalhados para novas colunas do rodapé */
+.site-footer .footer-col{
+    flex: 0 1 260px; /* largura mais constante para cada coluna */
+    min-width: 180px;
+    text-align: center; /* centraliza títulos e parágrafos dentro da coluna */
+}
+.site-footer .footer-col h4{
+    color: #4e087c;
+    margin-bottom: 8px;
+    font-size: 16px;
+}
+.site-footer .footer-col p{
+    color: #666;
+    font-size: 14px;
+    margin: 6px 0;
+}
+.site-footer .social-links a{
+    display: inline-block;
+    margin-right: 12px;
+    color: #4e087c;
+    font-size: 20px;
+    text-decoration: none;
+}
+.site-footer .social-links a:hover{ color: #2cc50d; }
+.site-footer .footer-bottom{
+    border-top: 1px solid #eee;
+    padding-top: 14px;
+    margin-top: 18px;
+    text-align: center;
+    color: #777;
+    font-size: 13px;
+}
+
+/* Garante que o conteúdo do footer fique acima das bolhas */
+.site-footer .footer-inner,
+.site-footer .footer-bottom{
+    position: relative;
+    z-index: 1;
+}
+
+@media (max-width: 900px){
+    .site-footer .footer-inner{ gap: 12px; }
+}
+
+/* EFEITO: Bolinhas animadas de fundo no rodapé (inspirado no snippet fornecido) */
+/* Fundo de bolhas animadas (efeito fornecido) */
+.footer-bg{
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.site-footer .footer-bg .bubbles span {
+        position: absolute;
+        bottom: 8px; /* inicia visível dentro do rodapé */
+        display: block;
+        width: 12px; /* menor */
+        height: 12px;
+        background: #48c44493; /* cor secundária */
+        border-radius: 50%;
+        opacity: 0.18; /* mais transparente */
+        animation: floatUp 12s linear infinite;
+}
+.site-footer .footer-bg .bubbles span:nth-child(odd) {
+    background: #6a0dad31; /* cor destaque */
+    width: 16px; /* menor para ímpares também */
+    height: 16px;
+    opacity: 0.12; /* menos visível (mais transparente) */
+}
+.site-footer .footer-bg .bubbles span:nth-child(1) { left: 5%; animation-duration: 14s; }
+.site-footer .footer-bg .bubbles span:nth-child(2) { left: 15%; animation-duration: 10s; }
+.site-footer .footer-bg .bubbles span:nth-child(3) { left: 25%; animation-duration: 18s; }
+.site-footer .footer-bg .bubbles span:nth-child(4) { left: 40%; animation-duration: 12s; }
+.site-footer .footer-bg .bubbles span:nth-child(5) { left: 55%; animation-duration: 16s; }
+.site-footer .footer-bg .bubbles span:nth-child(6) { left: 65%; animation-duration: 20s; }
+.site-footer .footer-bg .bubbles span:nth-child(7) { left: 75%; animation-duration: 14s; }
+.site-footer .footer-bg .bubbles span:nth-child(8) { left: 85%; animation-duration: 11s; }
+.site-footer .footer-bg .bubbles span:nth-child(9) { left: 90%; animation-duration: 19s; }
+.site-footer .footer-bg .bubbles span:nth-child(10) { left: 95%; animation-duration: 15s; }
+
+@keyframes floatUp {
+    0% { transform: translateY(0) scale(1); opacity: 0.6; }
+    50% { opacity: 0.75; transform: translateY(-100px) scale(1.1); }
+    100% { transform: translateY(-220px) scale(1.25); opacity: 0; }
+}
+
+/* ajustes para telas pequenas: bolhas ainda menores */
+@media (max-width: 600px){
+    .site-footer .footer-bg .bubbles span { width: 8px; height: 8px; opacity: 0.12; }
+    .site-footer .footer-bg .bubbles span:nth-child(odd) { width: 10px; height: 10px; opacity: 0.14; }
+}

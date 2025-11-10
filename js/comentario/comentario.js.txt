@@ -1,0 +1,111 @@
+// =========================================================
+// CÓDIGO JAVASCRIPT CONSOLIDADO COM COMENTÁRIOS DETALHADOS
+// =========================================================
+
+// =========================================================
+// FUNÇÃO 1: scrollContent (Controle de Rolagem Horizontal)
+// Esta função gerencia o scroll horizontal de um elemento, geralmente usado em carrosséis.
+// =========================================================
+
+/**
+ * Rola horizontalmente o conteúdo da lista de itens.
+ * @param {string} direction - A direção da rolagem ('left' ou 'right').
+ */
+function scrollContent(direction) {
+    // Referencia o elemento HTML que contém o conteúdo a ser rolado (a barra de scroll horizontal)
+    const itemList = document.getElementById('item-list'); 
+    
+    // Define a quantidade de pixels que o elemento deve rolar a cada chamada da função
+    const scrollAmount = 300; 
+
+    // Bloco condicional para verificar a direção da rolagem
+    if (direction === 'right') {
+        // Se a direção for 'right' (direita)
+        itemList.scrollBy({ 
+            // Rola a quantidade definida (positiva) no eixo horizontal
+            left: scrollAmount, 
+            // Define o comportamento da rolagem para ser suave e animado
+            behavior: 'smooth' 
+        });
+    } else if (direction === 'left') {
+        // Se a direção for 'left' (esquerda)
+        // Para ir para a esquerda, usamos a mesma quantidade, mas com valor negativo
+        itemList.scrollBy({ 
+            // Rola a quantidade definida (negativa) no eixo horizontal
+            left: -scrollAmount, 
+            // Define o comportamento da rolagem para ser suave
+            behavior: 'smooth' 
+        });
+    }
+}
+
+
+// =========================================================
+// FUNÇÃO 2: LÓGICA DE PESQUISA (Search Filter)
+// Este bloco gerencia a filtragem dos cards de evento em tempo real.
+// =========================================================
+
+// Seleciona o elemento de input (caixa de texto) onde o usuário digita a pesquisa
+const searchInput = document.getElementById('search');
+
+// Adiciona um listener (ouvinte) para o evento 'input', que dispara a cada tecla digitada
+searchInput.addEventListener('input', (event) => {
+    // Obtém o valor digitado no campo de busca e o formata (minúsculas, sem acentos, etc.)
+    const value = formatSring(event.target.value);
+
+    // Seleciona todos os cards de evento que serão filtrados (exclui o card de mensagem "não localizado")
+    const items = document.querySelectorAll('.item-card:not(.no-results-card)'); 
+    // Seleciona o elemento HTML que exibe a mensagem de "Nenhum resultado encontrado"
+    const noResultsMessage = document.getElementById('no-results-message');
+
+    // Variável booleana para rastrear se algum card correspondeu à pesquisa
+    let hasResults = false;
+
+    // 1. Esconde a mensagem de "Não Localizado" por padrão em cada nova digitação
+    noResultsMessage.style.display = 'none';
+
+    // 2. Itera sobre cada card de evento
+    items.forEach(item => { 
+        // Verifica se o texto formatado do card (item.textContent) contém o valor de busca
+        if (formatSring(item.textContent).indexOf(value) !== -1) {
+            // Se encontrar, mostra o card (usa 'flex' assumindo que este é o display padrão)
+            item.style.display = 'flex'; 
+
+            // Define a flag como verdadeira, indicando que pelo menos um resultado foi encontrado
+            hasResults = true;
+        } else {
+            // Se não encontrar, esconde o card
+            item.style.display = 'none'; 
+        }
+    });
+    
+    // 3. Verifica a condição final: se não encontrou resultados E a barra de busca não estiver vazia
+    if (!hasResults && value.length > 0) { 
+        // Mostra a caixa de "Não Localizado"
+        noResultsMessage.style.display = 'flex'; 
+    }
+});
+
+// =========================================================
+// FUNÇÃO 3: formatSring (Formatação e Normalização de String)
+// Esta função é essencial para a busca, garantindo que a comparação não seja sensível a maiúsculas/minúsculas ou acentos.
+// =========================================================
+
+/**
+ * Formata uma string para uso em pesquisa:
+ * - Converte para minúsculas.
+ * - Remove espaços em branco do início e fim.
+ * - Remove acentuação.
+ * @param {string} value - A string a ser formatada.
+ * @returns {string} A string formatada.
+ */
+function formatSring(value) {
+    // Converte a string para minúsculas
+    return value.toLowerCase()
+    // Remove espaços em branco no início e no fim da string
+    .trim()
+    // Normaliza a string para a forma NFD (Decomposição Canônica)
+    .normalize('NFD') 
+    // Usa uma expressão regular para remover todos os diacríticos (acentos)
+    .replace(/[\u0300-\u036f]/g, '');
+}

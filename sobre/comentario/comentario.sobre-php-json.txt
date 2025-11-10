@@ -1,0 +1,287 @@
+// =========================================================
+// CÓDIGO PHP E HTML (CRIAÇÃO DE EVENTOS) COM COMENTÁRIOS
+// =========================================================
+
+// Inicia ou retoma a sessão (necessário para autenticação/ID do usuário)
+session_start();
+
+// --- LÓGICA DE REDIRECIONAMENTO DE SEGURANÇA ---
+// Define o caminho de redirecionamento padrão
+$redirect = '../index.php';
+// Verifica se o parâmetro 'redirect' foi fornecido na URL
+if (isset($_REQUEST['redirect']) && !empty($_REQUEST['redirect'])) {
+    // Limpa a string de redirecionamento, removendo quebras de linha para evitar ataques de injeção de cabeçalho
+    $candidate = str_replace(["\r", "\n"], '', $_REQUEST['redirect']);
+    // Evita redirecionamento para URLs externas (HTTPS/HTTP), garantindo que seja um caminho interno
+    if (strpos($candidate, 'http://') === false && strpos($candidate, 'https://') === false) {
+        $redirect = $candidate; // Usa o caminho interno fornecido
+    }
+}
+
+// --- VARIÁVEIS DE ESTADO E FORMULÁRIO ---
+$errors = []; // Array para armazenar mensagens de erro de validação
+$success = ''; // String para armazenar a mensagem de sucesso
+// Variáveis para pré-preencher o formulário em caso de erro (mantendo os dados do usuário)
+$data = '';
+$local = '';
+$descricao = '';
+$programacaoRaw = '';
+$imagePath = '';
+
+// --- PROCESSAMENTO DO FORMULÁRIO (QUANDO RECEBE UM POST) ---
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    // Coleta e limpa os dados do POST
+    $data = trim($_POST['data'] ?? '');
+    $local = trim($_POST['local'] ?? '');
+    $descricao = trim($_POST['descricao'] ?? '');
+    $programacaoRaw = trim($_POST['programacao'] ?? '');
+    
+    // Processa a programação: divide por quebras de linha, limpa espaços e remove itens vazios
+    $programacao = array_values(array_filter(array_map('trim', preg_split("/\r\n|\n/", $programacaoRaw))));
+
+    // Validações simples: verifica se os campos obrigatórios estão preenchidos
+    if (empty($data)) $errors[] = 'Preencha a data do evento.';
+    if (empty($local)) $errors[] = 'Preencha o local do evento.';
+    if (empty($descricao)) $errors[] = 'Preencha a descrição do evento.';
+
+    // --- LÓGICA DE UPLOAD DE IMAGEM (OPCIONAL) ---
+    // Verifica se um arquivo foi enviado e não houve o erro 'Nenhum arquivo enviado'
+    if (isset($_FILES['imagem']) && $_FILES['imagem']['error'] !== UPLOAD_ERR_NO_FILE) {
+        $file = $_FILES['imagem'];
+        
+        // Verifica se o upload foi concluído com sucesso (erro 0)
+        if ($file['error'] === UPLOAD_ERR_OK) {
+            // Verifica o tamanho do arquivo (limite de 2MB)
+            if ($file['size'] > 2 * 1024 * 1024) { 
+                $errors[] = 'Imagem muito grande (máx 2MB).';
+            } else {
+                // Obtém o tipo MIME real do arquivo usando a extensão `finfo` (mais seguro que $_FILES['type'])
+                $finfo = new finfo(FILEINFO_MIME_TYPE);
+                $mime = $finfo->file($file['tmp_name']);
+                // Tipos de imagem permitidos e suas extensões
+                $allowed = ['image/jpeg' => 'jpg', 'image/png' => 'png', 'image/gif' => 'gif'];
+                
+                // Verifica se o tipo MIME é permitido
+                if (!isset($allowed[$mime])) {
+                    $errors[] = 'Tipo de imagem inválido. Use JPG, PNG ou GIF.';
+                } else {
+                    $ext = $allowed[$mime]; // Obtém a extensão correta
+                    // Define o diretório de destino para uploads (caminho absoluto)
+                    $targetDir = __DIR__ . '/../images/uploads/';
+                    // Gera um nome de arquivo único (timestamp + 6 bytes aleatórios) para evitar colisões
+                    $newName = time() . '_' . bin2hex(random_bytes(6)) . '.' . $ext;
+                    
+                    // Tenta mover o arquivo temporário para o destino final
+                    if (!move_uploaded_file($file['tmp_name'], $targetDir . $newName)) {
+                        $errors[] = 'Falha ao salvar a imagem.';
+                    } else {
+                        // Salva o caminho relativo (para ser usado no HTML)
+                        $imagePath = '../images/uploads/' . $newName;
+                    }
+                }
+            }
+        } else {
+            // Se houve qualquer outro erro de upload
+            $errors[] = 'Erro no upload da imagem.';
+        }
+    }
+
+    // --- SALVAMENTO FINAL (Se não houver erros de validação) ---
+    if (empty($errors)) {
+        // Estrutura o novo evento
+        $entry = [
+            'imagem' => $imagePath,
+            'data' => $data,
+            'local' => $local,
+            'descricao' => $descricao,
+            'programacao' => $programacao, // Programação como array
+            'created_at' => date('c') // Data de criação no formato ISO 8601
+        ];
+
+        // 1. SALVAMENTO EM ARQUIVO JSON
+        $jsonFile = __DIR__ . '/submissions.json';
+        $list = [];
+        // Se o arquivo JSON existe, lê e decodifica o conteúdo
+        if (file_exists($jsonFile)) {
+            $list = json_decode(file_get_contents($jsonFile), true) ?: [];
+        }
+        // Adiciona a nova entrada à lista
+        $list[] = $entry;
+        // Salva o array atualizado de volta no arquivo JSON, formatado para leitura
+        file_put_contents($jsonFile, json_encode($list, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE));
+
+        // 2. TENTA SALVAR NO BANCO DE DADOS (DB)
+        try {
+            $conPath = __DIR__ . '/../php/conexao.php';
+            // Verifica se o arquivo de conexão existe
+            if (file_exists($conPath)) {
+                require_once $conPath; // Tenta incluir o arquivo que define a variável $pdo
+                
+                if (isset($pdo)) { // Verifica se a conexão PDO foi estabelecida
+                    // Query SQL para inserção, com 'approved' (aprovado) definido como 0 (pendente)
+                    $sql = "INSERT INTO eventos (imagem, data_evento, local_evento, descricao, programacao, approved, created_at, usuario_id) VALUES (?, ?, ?, ?, ?, 0, NOW(), ?)";
+                    $stmt = $pdo->prepare($sql);
+                    
+                    // Obtém o ID do usuário da sessão (se existir)
+                    $usuario_id = isset($_SESSION['usuario_id']) ? $_SESSION['usuario_id'] : null;
+                    
+                    // Executa a instrução, passando os valores (programação é salva como JSON string)
+                    $stmt->execute([
+                        $imagePath,
+                        $data,
+                        $local,
+                        $descricao,
+                        json_encode($programacao, JSON_UNESCAPED_UNICODE), // Converte o array em string JSON
+                        $usuario_id
+                    ]);
+                }
+            }
+        } catch (\Throwable $e) {
+            // Captura erros de DB (ex: tabela inexistente, conexão falhou), mas não interrompe o salvamento JSON
+            // Para depuração, você pode usar: error_log($e->getMessage());
+        }
+
+        // Define a mensagem de sucesso e limpa os campos do formulário após o envio bem-sucedido
+        $success = 'Evento salvo com sucesso.';
+        $data = $local = $descricao = $programacaoRaw = '';
+        $imagePath = '';
+    }
+}
+?>
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../css/base.css?v=<?php echo filemtime(__DIR__ . '/../css/base.css'); ?>">
+    <link rel="stylesheet" href="../css/form.css?v=<?php echo filemtime(__DIR__ . '/../css/form.css'); ?>">
+    <title>Criar Evento - Saiba Mais</title>
+</head>
+<body>
+    <header class="menu">
+        <div class="logo">
+            <a href="../index.php"><img src="../images/logotipoo.png.png" alt="Logotipo do site"></a>
+        </div>
+        <div id="auth-area" style="margin-left:auto;">
+            <?php if (isset($_SESSION['usuario_nome'])): ?>
+                <span style="color:#fff;margin-right:8px">Olá, <?php echo htmlspecialchars($_SESSION['usuario_nome']); ?></span>
+                <a href="../php/logout.php?redirect=<?php echo urlencode($redirect); ?>"><button>Sair</button></a>
+            <?php endif; ?>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="evento">
+            <h1>Criar / Enviar Evento</h1>
+
+            <div class="evento-content">
+                <div class="descricao">
+                    <?php if ($success): ?>
+                        <div class="alerta sucesso"><?php echo $success; ?></div>
+                    <?php endif; ?>
+                    
+                    <?php if (!empty($errors)): ?>
+                        <div class="alerta erro">
+                            <ul>
+                                <?php foreach ($errors as $err): ?>
+                                    <li><?php echo htmlspecialchars($err); ?></li>
+                                <?php endforeach; ?>
+                            </ul>
+                        </div>
+                    <?php endif; ?>
+
+                    <div class="form-box">
+                        <form method="post" enctype="multipart/form-data">
+                            
+                            <label>Imagem do evento (JPG/PNG/GIF, opcional)</label>
+                            <input type="file" name="imagem" accept="image/*">
+
+                            <label>Data</label>
+                            <input type="date" name="data" value="<?php echo htmlspecialchars($data); ?>" required>
+
+                            <label>Local</label>
+                            <input type="text" name="local" value="<?php echo htmlspecialchars($local); ?>" required>
+
+                            <label>Nome do Evento</label>
+                            <input type="text" name="descricao" value="<?php echo htmlspecialchars($descricao); ?>" required maxlength="200" placeholder="">
+
+                            <label>Programação (uma atividade por linha)</label>
+                            <textarea name="programacao" rows="5"><?php echo htmlspecialchars($programacaoRaw); ?></textarea>
+
+                            <div class="form-actions">
+                                <button type="submit">Salvar Evento</button>
+                                <a class="voltar-btn" href="<?php echo $redirect; ?>">Voltar</a>
+                            </div>
+                        </form>
+                        
+                        <?php if (!empty($imagePath)): ?>
+                            <div class="form-preview">
+                                <h3>Preview da imagem enviada</h3>
+                                <img src="<?php echo htmlspecialchars($imagePath); ?>" alt="Preview">
+                            </div>
+                        <?php endif; ?>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="rodape">
+        <p>💜💚 Todos os direitos reservados — 2025</p>
+    </footer>
+</body>
+</html>
+
+
+
+// =========================================================
+// CONTEÚDO DO ARQUIVO submissions.json (Exemplo)
+// =========================================================
+
+[
+    // --- Exemplo de Entrada 1 ---
+    {
+        // Caminho relativo da imagem salva no servidor
+        "imagem": "..\/images\/uploads\/1762180505_1ddec0535ec0.jpg",
+        "data": "2026-03-29",
+        "local": "Vila clara",
+        "descricao": "Evento sobre a comunidade",
+        // Programação salva como um Array de strings (resultante do processamento da textarea)
+        "programacao": [
+            "palestras",
+            "ensaios",
+            "brinquedos"
+        ],
+        // Data e hora de submissão (formato ISO 8601)
+        "created_at": "2025-11-03T15:35:05+01:00"
+    },
+    // --- Exemplo de Entrada 2 (Estrutura idêntica) ---
+    {
+        "imagem": "..\/images\/uploads\/1762182303_5e04007e9a87.jpg",
+        "data": "2026-10-10",
+        "local": "são paulo",
+        "descricao": "sssssssssss",
+        "programacao": [
+            "ssssssssss"
+        ],
+        "created_at": "2025-11-03T16:05:03+01:00"
+    },
+    // ... (outras entradas) ...
+    
+    // --- Última Entrada de Exemplo ---
+    {
+        "imagem": "..\/images\/uploads\/1762305515_faabb6e5f30a.png",
+        "data": "2025-11-24",
+        "local": "São Paulo",
+        "descricao": "Homenow",
+        "programacao": [
+            "Cadeiras de escritorio",
+            "Mesas",
+            "banquetas"
+        ],
+        "created_at": "2025-11-05T02:18:35+01:00"
+    }
+]
+

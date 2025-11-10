@@ -1,0 +1,640 @@
+// =========================================================
+// CÓDIGO CONSOLIDADO: ADD_APROVADO_COLUMN.PHP
+// =========================================================
+
+<?php
+require 'conexao.php'; // Assume que 'conexao.php' está no mesmo diretório
+
+try {
+    // Adiciona a coluna 'aprovado' se ela não existir.
+    // Embora a tabela 'eventos' use 'approved', este script tenta criar 'aprovado'.
+    // Nota: O padrão MySQL é `ADD COLUMN IF NOT EXISTS`, que pode não ser suportado em todas as versões/engines.
+    $sql = "ALTER TABLE eventos ADD COLUMN IF NOT EXISTS aprovado TINYINT(1) DEFAULT 0";
+    $pdo->exec($sql);
+    
+    // Atualiza todos os eventos existentes para aprovado = 1, para registros mais antigos.
+    $sql = "UPDATE eventos SET aprovado = 1 WHERE aprovado IS NULL";
+    $pdo->exec($sql);
+    
+    echo "Coluna 'aprovado' foi adicionada com sucesso!";
+} catch (PDOException $e) {
+    echo "Erro: " . $e->getMessage();
+}
+?>
+
+// =========================================================
+// CÓDIGO CONSOLIDADO: ADMIN_EVENTS.PHP
+// =========================================================
+
+<?php
+session_start();
+require_once __DIR__ . '/conexao.php';
+
+// Verifica se o usuário logado possui permissão de administrador
+function isAdmin($pdo) {
+    if (!isset($_SESSION['usuario_id'])) return false;
+    try {
+        // Consulta o banco para checar o campo 'is_admin' pelo ID do usuário na sessão
+        $stmt = $pdo->prepare('SELECT is_admin FROM usuarios WHERE id = ?');
+        $stmt->execute([$_SESSION['usuario_id']]);
+        $row = $stmt->fetch();
+        // Retorna true se o usuário for encontrado E 'is_admin' for verdadeiro (1)
+        return $row && !empty($row['is_admin']);
+    } catch (\Throwable $e) {
+        return false;
+    }
+}
+
+// Se o usuário não for admin, redireciona para a página de login
+if (!isAdmin($pdo)) {
+    // Redireciona, incluindo a URL de destino na query string
+    header('Location: ../php/login.php?redirect=../php/admin_events.php');
+    exit;
+}
+
+// Busca eventos pendentes (approved = 0)
+try {
+    $stmt = $pdo->query('SELECT * FROM eventos WHERE approved = 0 ORDER BY created_at DESC');
+    $pendentes = $stmt->fetchAll();
+} catch (\Throwable $e) {
+    // Em caso de erro na consulta, define a lista como vazia
+    $pendentes = [];
+}
+?>
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <link rel="stylesheet" href="../css/base.css">
+    <title>Painel Admin - Eventos Pendentes</title>
+    <style>
+        /* Estilos básicos para o layout do painel */
+        .card { background: #fff; padding: 14px; border-radius:10px; box-shadow:0 6px 18px rgba(0,0,0,0.08); margin-bottom:12px; }
+        .card img{ max-width:200px; display:block; margin-bottom:8px; }
+        .actions { margin-top:10px; }
+        .actions form { display:inline-block; margin-right:8px; }
+    </style>
+</head>
+<body>
+    <header class="menu">
+        <div class="logo"><a href="../index.php"><img src="../images/logotipoo.png.png" alt="logo"></a></div>
+    </header>
+    <main class="container" style="margin-top:80px">
+        <h1>Eventos pendentes</h1>
+        <?php if (empty($pendentes)): ?>
+            <p>Não há eventos pendentes.</p>
+        <?php endif; ?>
+
+        <?php foreach ($pendentes as $ev): ?>
+            <div class="card">
+                <?php if (!empty($ev['imagem'])): ?>
+                    <img src="<?php echo htmlspecialchars($ev['imagem']); ?>" alt="imagem">
+                <?php endif; ?>
+                <strong>Data:</strong> <?php echo htmlspecialchars($ev['data_evento']); ?> <br>
+                <strong>Local:</strong> <?php echo htmlspecialchars($ev['local_evento']); ?> <br>
+                <p><?php echo nl2br(htmlspecialchars($ev['descricao'])); ?></p>
+                <?php if (!empty($ev['programacao'])): ?>
+                    <strong>Programação:</strong>
+                    <ul>
+                    <?php
+                        // Decodifica a programação JSON em um array para exibição
+                        $prog = json_decode($ev['programacao'], true) ?: [];
+                        foreach ($prog as $p) echo '<li>' . htmlspecialchars($p) . '</li>';
+                    ?>
+                    </ul>
+                <?php endif; ?>
+
+                <div class="actions">
+                    <form method="post" action="approve_event.php">
+                        <input type="hidden" name="id" value="<?php echo (int)$ev['id']; ?>">
+                        <input type="hidden" name="action" value="approve">
+                        <button type="submit">Aprovar</button>
+                    </form>
+
+                    <form method="post" action="approve_event.php" onsubmit="return confirm('Rejeitar e remover esse evento?');">
+                        <input type="hidden" name="id" value="<?php echo (int)$ev['id']; ?>">
+                        <input type="hidden" name="action" value="reject">
+                        <button type="submit">Rejeitar</button>
+                    </form>
+                </div>
+            </div>
+        <?php endforeach; ?>
+    </main>
+</body>
+</html>
+
+// =========================================================
+// CÓDIGO CONSOLIDADO: APPROVE_EVENT.PHP
+// =========================================================
+
+<?php
+session_start();
+require_once __DIR__ . '/conexao.php';
+
+// Função auxiliar para verificar permissão de administrador
+function isAdmin($pdo) {
+    if (!isset($_SESSION['usuario_id'])) return false;
+    try {
+        $stmt = $pdo->prepare('SELECT is_admin FROM usuarios WHERE id = ?');
+        $stmt->execute([$_SESSION['usuario_id']]);
+        $row = $stmt->fetch();
+        return $row && !empty($row['is_admin']);
+    } catch (\Throwable $e) {
+        return false;
+    }
+}
+
+// Verifica se o usuário é admin. Se não for, redireciona para o login.
+if (!isAdmin($pdo)) {
+    header('Location: login.php?redirect=../php/admin_events.php');
+    exit;
+}
+
+// Verifica se a requisição é um POST válido com 'id' e 'action'
+if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !isset($_POST['id'], $_POST['action'])) {
+    header('Location: admin_events.php');
+    exit;
+}
+
+$id = (int)$_POST['id'];
+$action = $_POST['action'];
+
+try {
+    if ($action === 'approve') {
+        // Ação de Aprovar: Atualiza o campo 'approved' para 1 (true)
+        $stmt = $pdo->prepare('UPDATE eventos SET approved = 1 WHERE id = ?');
+        $stmt->execute([$id]);
+    } elseif ($action === 'reject') {
+        // Ação de Rejeitar: Deleta o registro e a imagem associada
+        
+        // 1. Pega o caminho da imagem
+        $stmt = $pdo->prepare('SELECT imagem FROM eventos WHERE id = ?');
+        $stmt->execute([$id]);
+        $row = $stmt->fetch();
+        
+        // 2. Remove o arquivo de imagem do disco
+        if ($row && !empty($row['imagem'])) {
+            // Constrói o caminho completo a partir da raiz do projeto
+            $path = __DIR__ . '/../' . ltrim($row['imagem'], '/');
+            // Tenta deletar o arquivo se ele existir
+            if (file_exists($path)) @unlink($path);
+        }
+        
+        // 3. Deleta o registro do banco de dados
+        $stmt = $pdo->prepare('DELETE FROM eventos WHERE id = ?');
+        $stmt->execute([$id]);
+    }
+} catch (\Throwable $e) {
+    // Ignora erros de banco de dados
+}
+
+// Redireciona de volta para o painel de administração
+header('Location: admin_events.php');
+exit;
+
+// =========================================================
+// CÓDIGO CONSOLIDADO: AREA_RESTRITA.PHP
+// =========================================================
+
+<?php
+session_start();
+
+// Verifica se a sessão de usuário NÃO está definida. Se não estiver, redireciona para o login.
+if (!isset($_SESSION['usuario_id'])) {
+    header('Location: login.php');
+    exit;
+}
+
+// Dados do usuário logado (pegos da sessão)
+$nome_usuario = $_SESSION['usuario_nome'];
+$is_admin = isset($_SESSION['is_admin']) ? $_SESSION['is_admin'] : false;
+?>
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Área Restrita</title>
+    <link rel="stylesheet" href="../css/login.css">
+</head>
+<body>
+    <?php if ($is_admin): ?>
+    <div class="admin-panel">
+        <a href="admin_events.php" class="botao-admin">Painel de Administração</a>
+    </div>
+    <?php endif; ?>
+    <div class="container">
+        <div class="logo-cadastro">
+            <img src="../images/logotipoo.png.png" alt="Logo">
+        </div>
+        <h2>🎉 Bem-vindo(a) à Área Restrita!</h2>
+        <p>Olá, **<?php echo htmlspecialchars($nome_usuario); ?>**.</p>
+        <p>Seu login foi efetuado com sucesso.</p>
+        <?php if ($is_admin): ?>
+            <p style="margin-top: 20px;">
+                <a href="admin_events.php" style="color: #520baf; text-decoration: none; font-weight: bold;">
+                    👉 Acessar Painel de Administração de Eventos
+                </a>
+            </p>
+        <?php endif; ?>
+        <p><a href="logout.php">Sair (Logout)</a></p>
+    </div>
+</body>
+</html>
+
+// =========================================================
+// CÓDIGO CONSOLIDADO: CADASTRO.PHP
+// =========================================================
+
+<?php
+session_start();
+require 'conexao.php'; // Inclui o arquivo de conexão
+$mensagem = '';
+
+// preserva redirect se fornecido (ex: ?redirect=/projetoo1/index.php)
+$redirect = 'login.php';
+if (isset($_REQUEST['redirect']) && !empty($_REQUEST['redirect'])) {
+    // Sanitiza a string de redirecionamento
+    $candidate = str_replace(["\r", "\n"], '', $_REQUEST['redirect']);
+    $redirect = $candidate;
+}
+
+if ($_SERVER['REQUEST_METHOD'] == 'POST') {
+    // Sanitiza e valida os inputs do formulário
+    $nome  = filter_input(INPUT_POST, 'nome', FILTER_SANITIZE_SPECIAL_CHARS);
+    $email = filter_input(INPUT_POST, 'email', FILTER_VALIDATE_EMAIL);
+    $senha = $_POST['senha']; // Senha em texto puro
+
+    if ($nome && $email && $senha) {
+        // Criptografar a senha (IMPORTANTE para segurança!)
+        $senha_hash = password_hash($senha, PASSWORD_DEFAULT);
+
+        try {
+            // Verifica se o e-mail já existe
+            $stmt = $pdo->prepare("SELECT COUNT(*) FROM usuarios WHERE email = ?");
+            $stmt->execute([$email]);
+            if ($stmt->fetchColumn() > 0) {
+                $mensagem = '<div class="alerta erro">Este e-mail já está cadastrado.</div>';
+            } else {
+                // Prepara e executa a inserção do novo usuário
+                $sql = "INSERT INTO usuarios (nome, email, senha) VALUES (?, ?, ?)";
+                $stmt = $pdo->prepare($sql);
+                $stmt->execute([$nome, $email, $senha_hash]);
+                
+                // Monta o link de login com o redirecionamento
+                $link = 'login.php';
+                if (!empty($redirect)) {
+                    $link .= '?redirect=' . urlencode($redirect);
+                }
+                $mensagem = '<div class="alerta sucesso">Cadastro realizado com sucesso! <a href="' . $link . '">Faça login.</a></div>';
+            }
+        } catch (\PDOException $e) {
+            $mensagem = '<div class="alerta erro">Erro ao cadastrar: ' . $e->getMessage() . '</div>';
+        }
+    } else {
+        $mensagem = '<div class="alerta erro">Por favor, preencha todos os campos corretamente.</div>';
+    }
+}
+?>
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Cadastro - Sistema de Login</title>
+    <link rel="stylesheet" href="../css/login.css">
+</head>
+<body>
+    <div class="container">
+        <div class="logo-cadastro">
+            <img src="../images/logotipoo.png.png" alt="Logo">
+        </div>
+        <h2>Cadastre-se</h2>
+        <?php echo $mensagem; ?>
+        <form method="POST" action="cadastro.php">
+            <label for="nome">Nome:</label>
+            <input type="text" id="nome" name="nome" required>
+
+            <label for="email">E-mail:</label>
+            <input type="email" id="email" name="email" required>
+
+            <label for="senha">Senha:</label>
+            <input type="password" id="senha" name="senha" required>
+
+            <input type="hidden" name="redirect" value="<?php echo htmlspecialchars($redirect); ?>">
+
+            <button type="submit">Cadastrar</button>
+        </form>
+        <p>Já tem uma conta? <a href="login.php?redirect=<?php echo urlencode($redirect); ?>">Faça Login</a></p>
+    </div>
+</body>
+</html>
+
+// =========================================================
+// CÓDIGO CONSOLIDADO: CONEXAO.PHP
+// =========================================================
+
+<?php
+// Configurações do Banco de Dados
+$host = 'localhost';
+$db   = 'sistema_login'; // Nome do DB que criamos
+$user = 'root'; // Usuário padrão do XAMPP
+$pass = ''; // Senha padrão do XAMPP
+
+// DSN (Data Source Name) para a conexão
+$dsn = "mysql:host=$host;dbname=$db;charset=utf8mb4";
+$options = [
+    PDO::ATTR_ERRMODE              => PDO::ERRMODE_EXCEPTION, // Lança exceções em caso de erro
+    PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,     // Retorna dados como arrays associativos
+    PDO::ATTR_EMULATE_PREPARES     => false,              // Usa Prepared Statements nativos (mais seguro)
+];
+
+try {
+     // Cria a instância de PDO e estabelece a conexão
+     $pdo = new PDO($dsn, $user, $pass, $options);
+} catch (\PDOException $e) {
+     // Em caso de falha na conexão, lança uma exceção
+     throw new \PDOException($e->getMessage(), (int)$e->getCode());
+}
+?>
+
+// =========================================================
+// CÓDIGO CONSOLIDADO: DEBUG_EVENTOS_DETALHADO.PHP
+// =========================================================
+
+<?php
+require 'conexao.php';
+
+try {
+    echo "<h2>Debug dos Eventos</h2>";
+    
+    // 1. Verifica a existência da tabela
+    $tables = $pdo->query("SHOW TABLES LIKE 'eventos'")->fetchAll();
+    echo "<p>1. Tabela 'eventos' existe? " . (count($tables) > 0 ? 'Sim' : 'Não') . "</p>";
+    
+    if(count($tables) > 0) {
+        // 2. Mostra a estrutura da tabela
+        echo "<h3>2. Estrutura da tabela:</h3>";
+        $columns = $pdo->query("SHOW COLUMNS FROM eventos")->fetchAll(PDO::FETCH_ASSOC);
+        echo "<pre>";
+        print_r($columns);
+        echo "</pre>";
+        
+        // 3. Verifica quantidade total de eventos
+        $total = $pdo->query("SELECT COUNT(*) FROM eventos")->fetchColumn();
+        echo "<p>3. Total de eventos na tabela: " . $total . "</p>";
+        
+        // 4. Verifica eventos aprovados (se a coluna existir)
+        $hasAprovado = false;
+        foreach($columns as $col) {
+            // Verifica a existência das colunas 'aprovado' ou 'approved'
+            if($col['Field'] === 'aprovado' || $col['Field'] === 'approved') {
+                $hasAprovado = true;
+                break;
+            }
+        }
+        
+        if($hasAprovado) {
+            // Conta quantos eventos têm a flag de aprovação (1)
+            $aprovados = $pdo->query("SELECT COUNT(*) FROM eventos WHERE approved = 1 OR aprovado = 1")->fetchColumn();
+            echo "<p>4. Total de eventos aprovados: " . $aprovados . "</p>";
+        }
+        
+        // 5. Lista os últimos 3 eventos
+        echo "<h3>5. Últimos 3 eventos:</h3>";
+        $stmt = $pdo->query("SELECT * FROM eventos ORDER BY data_evento ASC LIMIT 3");
+        $eventos = $stmt->fetchAll(PDO::FETCH_ASSOC);
+        echo "<pre>";
+        print_r($eventos);
+        echo "</pre>";
+    }
+    
+} catch (PDOException $e) {
+    echo "<p style='color: red;'>Erro: " . $e->getMessage() . "</p>";
+}
+?>
+
+// =========================================================
+// CÓDIGO CONSOLIDADO: DEBUG_EVENTOS.PHP
+// =========================================================
+
+<?php
+require 'conexao.php';
+
+try {
+    // Busca todos os eventos
+    $sql = "SELECT * FROM eventos";
+    $stmt = $pdo->prepare($sql);
+    $stmt->execute();
+    $eventos = $stmt->fetchAll(PDO::FETCH_ASSOC);
+    
+    echo "<h2>Eventos no banco de dados:</h2>";
+    echo "<pre>";
+    if(count($eventos) > 0) {
+        // Exibe cada evento
+        foreach($eventos as $evento) {
+            print_r($evento);
+            echo "\n-------------------\n";
+        }
+    } else {
+        echo "Nenhum evento encontrado na tabela.";
+    }
+    echo "</pre>";
+    
+    // Mostra a estrutura da tabela
+    echo "<h2>Estrutura da tabela eventos:</h2>";
+    echo "<pre>";
+    $stmt = $pdo->query("DESCRIBE eventos");
+    $estrutura = $stmt->fetchAll(PDO::FETCH_ASSOC);
+    print_r($estrutura);
+    echo "</pre>";
+    
+} catch (PDOException $e) {
+    echo "Erro: " . $e->getMessage();
+}
+?>
+
+// =========================================================
+// CÓDIGO CONSOLIDADO: LOGIN.PHP
+// =========================================================
+
+<?php
+session_start();
+require 'conexao.php'; // Inclui o arquivo de conexão
+$mensagem = '';
+
+// Obtém redirect opcional (para voltar à página que originou o login)
+$redirect = 'area_restrita.php';
+if (isset($_REQUEST['redirect']) && !empty($_REQUEST['redirect'])) {
+    // Sanitiza o redirecionamento
+    $candidate = str_replace(["\r", "\n"], '', $_REQUEST['redirect']);
+    $redirect = $candidate;
+}
+
+// Se o usuário já estiver logado, redireciona para o destino
+if (isset($_SESSION['usuario_id'])) {
+    header('Location: ' . $redirect);
+    exit;
+}
+
+if ($_SERVER['REQUEST_METHOD'] == 'POST') {
+    $email = filter_input(INPUT_POST, 'email', FILTER_VALIDATE_EMAIL);
+    $senha = $_POST['senha'];
+
+    if ($email && $senha) {
+        // Prepara a consulta para buscar o usuário pelo e-mail
+        $sql = "SELECT id, nome, senha, is_admin FROM usuarios WHERE email = ?";
+        $stmt = $pdo->prepare($sql);
+        $stmt->execute([$email]);
+        $usuario = $stmt->fetch();
+
+        // Verifica se o usuário foi encontrado e se a senha está correta (usando password_verify)
+        if ($usuario && password_verify($senha, $usuario['senha'])) {
+            // Login bem-sucedido! Cria a sessão
+            $_SESSION['usuario_id'] = $usuario['id'];
+            $_SESSION['usuario_nome'] = $usuario['nome'];
+            $_SESSION['is_admin'] = $usuario['is_admin'];
+
+            // Se for admin, redireciona para o painel de administração (prioridade)
+            if ($usuario['is_admin']) {
+                header('Location: admin_events.php');
+                exit;
+            }
+
+            // Caso contrário, redireciona para o destino padrão/informado
+            header('Location: ' . $redirect);
+            exit;
+        } else {
+            $mensagem = '<div class="alerta erro">E-mail ou senha inválidos.</div>';
+        }
+    } else {
+        $mensagem = '<div class="alerta erro">Por favor, preencha todos os campos.</div>';
+    }
+}
+?>
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Login - Sistema de Login</title>
+    <link rel="stylesheet" href="../css/login.css">
+</head>
+<body>
+    <div class="container">
+        <div class="logo-cadastro">
+            <img src="../images/logotipoo.png.png" alt="Logo">
+        </div>
+        <h2>Fazer Login</h2>
+        <?php echo $mensagem; ?>
+        <form method="POST" action="login.php">
+            <label for="email">E-mail:</label>
+            <input type="email" id="email" name="email" required>
+
+            <label for="senha">Senha:</label>
+            <input type="password" id="senha" name="senha" required>
+
+            <input type="hidden" name="redirect" value="<?php echo htmlspecialchars($redirect); ?>">
+
+            <button type="submit">Entrar</button>
+        </form>
+        <p>Não tem uma conta? <a href="cadastro.php?redirect=<?php echo urlencode($redirect); ?>">Cadastre-se</a></p>
+    </div>
+</body>
+</html>
+
+// =========================================================
+// CÓDIGO CONSOLIDADO: LOGOUT.PHP
+// =========================================================
+
+<?php
+session_start();
+
+// Destrói todas as variáveis de sessão
+session_unset();
+
+// Destrói a sessão
+session_destroy();
+
+// Suporta redirect opcional (ex: ?redirect=/projetoo1/index.html)
+$redirect = '../index.php';
+if (isset($_REQUEST['redirect']) && !empty($_REQUEST['redirect'])) {
+	$candidate = str_replace(["\r", "\n"], '', $_REQUEST['redirect']);
+	// evita redirecionamento externo simples
+	if (strpos($candidate, 'http://') === false && strpos($candidate, 'https://') === false) {
+		$redirect = $candidate;
+	}
+}
+
+// Redireciona para o destino
+header('Location: ' . $redirect);
+exit;
+?>
+
+// =========================================================
+// CÓDIGO CONSOLIDADO: RUN_ADD_IS_ADMIN.PHP
+// =========================================================
+
+<?php
+/**
+ * Script simples para adicionar a coluna `is_admin` na tabela `usuarios`.
+ * Uso: abra no navegador.
+ */
+try {
+    require_once __DIR__ . '/conexao.php'; // fornece $pdo
+} catch (\Throwable $e) {
+    echo "Erro ao incluir conexao.php: " . htmlspecialchars($e->getMessage());
+    exit;
+}
+
+// Checa o nome do banco de dados atual
+$dbName = null;
+try {
+    $stmt = $pdo->query('select database() as db');
+    $row = $stmt->fetch();
+    $dbName = $row['db'] ?? null;
+} catch (\Throwable $e) {
+    // continue
+}
+
+if (!$dbName) {
+    echo "Não foi possível determinar o banco de dados atual. Verifique conexao.php.";
+    exit;
+}
+
+// Checa se a coluna 'is_admin' já existe usando o INFORMATION_SCHEMA
+$check = $pdo->prepare("SELECT COUNT(*) AS cnt FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA = ? AND TABLE_NAME = 'usuarios' AND COLUMN_NAME = 'is_admin'");
+$check->execute([$dbName]);
+$exists = (int)$check->fetchColumn() > 0;
+
+if ($exists) {
+    echo "A coluna 'is_admin' já existe na tabela 'usuarios'. Nada a fazer.";
+    exit;
+}
+
+// Executa o ALTER TABLE para adicionar a coluna
+try {
+    $sql = "ALTER TABLE `usuarios` ADD COLUMN `is_admin` TINYINT(1) NOT NULL DEFAULT 0";
+    $pdo->exec($sql);
+    echo "Coluna 'is_admin' adicionada com sucesso na tabela 'usuarios'.\n";
+    echo "Agora marque um usuário como admin no phpMyAdmin ou com SQL: UPDATE usuarios SET is_admin = 1 WHERE id = <ID>;";
+} catch (\Throwable $e) {
+    echo "Erro ao executar ALTER TABLE: " . htmlspecialchars($e->getMessage());
+}
+?>
+
+// =========================================================
+// CÓDIGO CONSOLIDADO: SESSION_STATUS.PHP
+// =========================================================
+
+<?php
+// Retorna JSON com o estado de autenticação da sessão
+header('Content-Type: application/json; charset=utf-8');
+session_start();
+$response = ['logged' => false, 'name' => ''];
+if (isset($_SESSION['usuario_id'])) {
+    $response['logged'] = true;
+    // nome seguro
+    $response['name'] = isset($_SESSION['usuario_nome']) ? $_SESSION['usuario_nome'] : '';
+}
+echo json_encode($response);
+exit;
+?>

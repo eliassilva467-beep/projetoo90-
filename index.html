@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+    <script>
+        // Carrega o CSS com cache-busting (desenvolvimento)
+        (function(){
+            var l = document.createElement('link');
+            l.rel = 'stylesheet';
+            l.href = 'css/style.css?v=' + Date.now();
+            document.head.appendChild(l);
+        })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:ital,wght@0,400.
+        .700;1,400..700&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;
+        1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+    <title>website</title>
+</head>
+<body>
+    
+    <header>
+
+        <div class="interface">
+            <section class="logo">
+                <img src="images/logotipoo.png.png" alt="Logotipo do site">
+            </section>
+
+            <section class="menu-desktop">
+                <nav>
+                    <ul>
+                        <li><a href="#">exemplo1</a></li>
+                        <li><a href="#">exemplo2</a></li>
+                        <li><a href="#">exemplo3</a></li>
+                        <li><a href="#">exemplo4</a></li>
+                    </ul>
+                </nav>
+            </section>
+
+            <section class="btn-contato" id="auth-area">
+                <!-- Conteúdo inicial; será atualizado por JS checando sessão -->
+                <a href="php/login.php?redirect=/projetoo1/index.html">
+                    <button>Login</button>
+                </a>
+            </section>
+
+        </div>
+
+    </header>
+
+    <section class="hero-site">
+
+        <div class="interface">
+
+            <div class="txt-hero">
+
+              <h1>Exemplo <span> texto sobre</span></h1>
+              <p>Adcione algo<span> sobre este serviço</span></p>
+              <a href="#"></a>
+              <button>Saiba mais</button>
+                
+            </div>
+        
+        </div>
+    </section>
+
+<div class="interface">
+    <section class="vantagens"> 
+        <div class="interface"></div>
+
+        <article class="itens-container">
+
+            <div class="txt-itens">
+                <h3><span>Vantagen</span><br> inserir texto como exemplo</h3>
+                <p>Lorem ipsum dolor, sit amet consectetur adipisicing elit. <br> Esse, ipsa fugiat adipisci delectus debitis temporibus commodi.</p>
+            </div>
+
+            <div class="img-itens">
+                <img src="images/imagem-verde.png" alt="">
+            </div>
+
+        </article>
+
+        <article class="itens-container">
+
+             <div class="img-itens">
+                <img src="images/imagem-roxa.png" alt="">
+            </div>
+
+            <div class="txt-itens">
+                <h3><span>Vantagen</span><br> inserir texto como exemplo</h3>
+                <p>Lorem ipsum dolor, sit amet consectetur adipisicing elit. <br> Esse, ipsa fugiat adipisci delectus debitis temporibus commodi.</p>
+            </div>
+
+        </article>
+
+        <article class="itens-container">
+
+            <div class="txt-itens">
+                <h3><span>Vantagen</span><br> inserir texto como exemplo</h3>
+                <p>Lorem ipsum dolor, sit amet consectetur adipisicing elit. <br> Esse, ipsa fugiat adipisci delectus debitis temporibus commodi.</p>
+            </div>
+
+            <div class="img-itens">
+                <img src="images/imagem-azul.jpg" alt="">
+            </div>
+
+        </article>
+    </div>    
+</section>
+
+<!--INÍCIO DO CÓDIGO DA BARRA DE PESQUISA-->
+<div class="interface">
+    
+    <div class="input-group">
+        <div class="input-icon">
+            <i class="fa-solid fa-magnifying-glass"></i>
+        </div>
+        <input id="search" type="text" class="input-field" placeholder="pesquisar">
+    </div>
+
+    <div class="carousel-wrapper"> 
+        
+        <button class="scroll-button left" onclick="scrollContent('left')">
+            &lt; </button>
+        <button class="scroll-button right" onclick="scrollContent('right')">
+            &gt; </button>
+
+        <div class="item" id="item-list"> 
+
+         <div id="no-results-message" class="item-card no-results-card" >
+                <div class="no-results-content">
+                    <i class="fa-solid fa-folder-open"></i>
+                    <h3><span>Não</span>❌Localizado❌</h3>
+                    <p>Nenhum item corresponde à sua pesquisa.</p>
+                </div>
+        </div>   
+
+
+            
+            <a href="eventos/novembro-azul.html" class="item-card">
+                <div class="item-imagem">
+                    <img src="images/ev1.png">
+                </div>
+                <div class="item-data">Data: 05/11/2025</div>
+                <div class="item-title">Novembro azul</div>
+                <div class="item-local">São Paulo</div>
+            </a>
+            <!--NOVO LAYOUT DE EVENTO-->
+            <div class="item-card">
+                <div class="item-imagem">
+                    <img src="images/exp-evento2.png">
+                </div>
+                <div class="item-data">Data: 20/10/2025</div>
+                <div class="item-title">Nome do ev</div>
+                <div class="item-local">São Paulo</div>
+            </div>
+                <a href="eventos/evento.php?id=novembro-azul" class="item-card">
+                    <div class="item-imagem">
+                        <img src="images/ev1.png">
+                    </div>
+                    <div class="item-data">Data: 05/11/2025</div>
+                    <div class="item-title">Novembro azul</div>
+                    <div class="item-local">São Paulo</div>
+                </a>
+            <!--NOVO LAYOUT DE EVENTO-->
+            <div class="item-card">
+                <div class="item-imagem">
+                    <img src="images/exp-evento1.png">
+                </div>
+                <div class="item-data">Data: 20/10/2025</div>
+                <div class="item-title">Nome do ev</div>
+                <div class="item-local">São Paulo</div>
+            </div>
+            <!--NOVO LAYOUT DE EVENTO-->
+            <div class="item-card">
+                <div class="item-imagem">
+                    <img src="images/exp-evento1.png">
+                </div>
+                <div class="item-data">Data: 20/10/2025</div>
+                <div class="item-title">Nome do ev</div>
+                <div class="item-local">São Paulo</div>
+            </div>
+            <!--NOVO LAYOUT DE EVENTO-->
+            <div class="item-card">
+                <div class="item-imagem">
+                    <img src="images/exp-evento1.png">
+                </div>
+                <div class="item-data">Data: 20/10/2025</div>
+                <div class="item-title">Nome do ev</div>
+                <div class="item-local">São Paulo</div>
+            </div>
+            <!--NOVO LAYOUT DE EVENTO-->
+            <div class="item-card">
+                <div class="item-imagem">
+                    <img src="images/exp-evento1.png">
+                </div>
+                <div class="item-data">Data: 20/10/2025</div>
+                <div class="item-title">Nome do ev</div>
+                <div class="item-local">São Paulo</div>
+            </div>
+            <!--NOVO LAYOUT DE EVENTO-->
+            <div class="item-card">
+                <div class="item-imagem">
+                    <img src="images/exp-evento1.png">
+                </div>
+                <div class="item-data">Data: 20/10/2025</div>
+                <div class="item-title">Nome do ev</div>
+                <div class="item-local">São Paulo</div>
+            </div>
+            <!--NOVO LAYOUT DE EVENTO-->
+            <div class="item-card">
+                <div class="item-imagem">
+                    <img src="images/exp-evento1.png">
+                </div>
+                <div class="item-data">Data: 10/10/10</div>
+                <div class="item-title">Elias</div>
+                <div class="item-local">São Paulo</div>
+            </div>
+            <!--NOVO LAYOUT DE EVENTO-->
+            <div class="item-card">
+                <div class="item-imagem">
+                    <img src="images/exp-evento1.png">
+                </div>
+                <div class="item-data">Data: 20/10/2025</div>
+                <div class="item-title">Nome do ev</div>
+                <div class="item-local">São Paulo</div>
+            </div>
+                <a href="eventos/evento.php?id=nome-do-ev-6" class="item-card">
+                    <div class="item-imagem">
+                        <img src="images/exp-evento2.png">
+                    </div>
+                    <div class="item-data">Data: 20/10/2025</div>
+                    <div class="item-title">Nome do ev</div>
+                    <div class="item-local">São Paulo</div>
+                </a>
+                <!--NOVO LAYOUT DE EVENTO-->
+                <a href="eventos/evento.php?id=nome-do-ev-1" class="item-card">
+                    <div class="item-imagem">
+                        <img src="images/exp-evento1.png">
+                    </div>
+                    <div class="item-data">Data: 20/10/2025</div>
+                    <div class="item-title">Nome do ev</div>
+                    <div class="item-local">São Paulo</div>
+                </a>
+                <!--NOVO LAYOUT DE EVENTO-->
+                <a href="eventos/evento.php?id=nome-do-ev-2" class="item-card">
+                    <div class="item-imagem">
+                        <img src="images/exp-evento1.png">
+                    </div>
+                    <div class="item-data">Data: 20/10/2025</div>
+                    <div class="item-title">Nome do ev</div>
+                    <div class="item-local">São Paulo</div>
+                </a>
+                <!--NOVO LAYOUT DE EVENTO-->
+                <a href="eventos/evento.php?id=nome-do-ev-3" class="item-card">
+                    <div class="item-imagem">
+                        <img src="images/exp-evento1.png"></div>
+                    <div class="item-data">Data: 20/10/2025</div>
+                    <div class="item-title">Nome do ev</div>
+                    <div class="item-local">São Paulo</div>
+                </a>
+                <!--NOVO LAYOUT DE EVENTO-->
+                <a href="eventos/evento.php?id=nome-do-ev-4" class="item-card">
+                    <div class="item-imagem">
+                        <img src="images/exp-evento1.png"></div>
+                    <div class="item-data">Data: 20/10/2025</div>
+                    <div class="item-title">Nome do ev</div>
+                    <div class="item-local">São Paulo</div>
+                </a>
+                <!--NOVO LAYOUT DE EVENTO-->
+                <a href="eventos/evento.php?id=elias" class="item-card">
+                    <div class="item-imagem">
+                        <img src="images/exp-evento1.png"></div>
+                    <div class="item-data">Data: 10/10/10</div>
+                    <div class="item-title">Elias</div>
+                    <div class="item-local">São Paulo</div>
+                </a>
+                <!--NOVO LAYOUT DE EVENTO-->
+                <a href="eventos/evento.php?id=nome-do-ev-5" class="item-card">
+                    <div class="item-imagem">
+                        <img src="images/exp-evento1.png"></div>
+                    <div class="item-data">Data: 20/10/2025</div>
+                    <div class="item-title">Nome do ev</div>
+                    <div class="item-local">São Paulo</div>
+                </a>
+            </div>
+    </div>
+</div>
+
+
+        
+            
+
+        
+
+    
+<script src="js/js.js"></script>
+
+<script>
+// Verifica o estado da sessão e atualiza o botão de login/ logout
+document.addEventListener('DOMContentLoaded', function () {
+    const authArea = document.getElementById('auth-area');
+    if (!authArea) return;
+
+    fetch('php/session_status.php', {cache: 'no-store'})
+        .then(res => res.json())
+        .then(data => {
+            if (data.logged) {
+                // mostra saudação e botão de logout (com redirect para esta página)
+                const nome = data.name ? escapeHtml(data.name) : '';
+                authArea.innerHTML = `
+                    <span style="margin-right:10px;">Olá, ${nome}</span>
+                    <a href="php/logout.php?redirect=/projetoo1/index.html"><button>Sair</button></a>
+                `;
+            } else {
+                // mantém link de login
+                authArea.innerHTML = `
+                    <a href="php/login.php?redirect=/projetoo1/index.html"><button>Login</button></a>
+                `;
+            }
+        })
+        .catch(err => {
+            console.error('Erro ao verificar sessão:', err);
+        });
+
+    // pequena função para escapar texto antes de inserir no HTML
+    function escapeHtml(str) {
+        return String(str)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+    }
+});
+</script>
+
+
+
+
+</body>
+</html>

@@ -1,0 +1,1191 @@
+/* BASE.CSS */
+/************/
+/************/
+/************/
+/************/
+
+
+
+/* ===== RESET E CONFIGURAÇÃO GLOBAL ===== */
+* {
+    margin: 0; /* Remove a margem padrão do navegador */
+    padding: 0; /* Remove o padding padrão do navegador */
+    box-sizing: border-box; /* Garante que padding e borda não aumentem o tamanho total do elemento */
+}
+
+body {
+    font-family: "Poppins", sans-serif; /* Define a família de fontes */
+    background: linear-gradient(135deg, #09f33048 0%, #6a0dadd5 80%); /* Gradiente de fundo */
+    background-attachment: fixed; /* Fixa o gradiente para rolar com o viewport */
+    color: #333; /* Cor de texto padrão */
+    min-height: 100vh; /* Altura mínima de 100% da viewport */
+    display: flex; /* Define o body como um contêiner flexível */
+    flex-direction: column; /* Organiza o conteúdo verticalmente para que o rodapé fique no final */
+}
+
+/* ===== MENU FIXO COM LOGO ===== */
+.menu {
+    position: fixed; /* Fixa o menu no topo da tela */
+    top: 0; /* Alinha ao topo */
+    left: 0; /* Alinha à esquerda */
+    width: 100%; /* Ocupa toda a largura */
+    background: transparent; /* Fundo transparente */
+    padding: 14px 50px; /* Espaçamento interno (topo/base e laterais) */
+    display: flex; /* Define como contêiner flexível */
+    align-items: center; /* Alinha verticalmente ao centro */
+    justify-content: flex-start; /* Alinha o conteúdo à esquerda */
+    z-index: 1000; /* Garante que o menu fique sobre outros elementos */
+}
+
+.menu .logo img {
+    height: 46px; /* Altura da imagem da logo */
+    width: auto; /* Largura automática */
+    display: block; /* Garante que a imagem se comporte como bloco */
+    transition: transform 0.3s ease; /* Transição suave para o efeito hover */
+}
+
+.menu .logo img:hover {
+    transform: scale(1.05); /* Aumenta levemente a imagem ao passar o mouse */
+}
+
+/* ===== CONTAINER ===== */
+.container {
+    max-width: 833px; /* Limite de largura para o conteúdo principal */
+    margin: 50px auto 40px; /* Centraliza horizontalmente e adiciona margem vertical */
+    padding: 14px; /* Espaçamento interno */
+}
+
+/* ===== SEÇÃO DO EVENTO ===== */
+.evento h1 {
+    color: #ffffff; /* Cor branca para o título */
+    text-align: center; /* Centraliza o texto */
+    font-size: 2.2em; /* Tamanho da fonte */
+    font-weight: 600; /* Peso da fonte */
+    margin-bottom: 30px; /* Margem inferior */
+    text-shadow: 0 2px 8px rgba(0,0,0,0.3); /* Sombra para destacar o texto */
+}
+
+/* ===== CONTEÚDO CENTRALIZADO REFINADO ===== */
+.evento-content {
+    background-color: rgba(255, 255, 255, 0.95); /* Fundo branco semi-transparente */
+    padding: 24px; /* Espaçamento interno */
+    border-radius: 16px; /* Bordas arredondadas */
+    box-shadow: 0 12px 28px rgba(0,0,0,0.15); /* Sombra para profundidade */
+    display: flex; /* Define como contêiner flexível */
+    flex-direction: column; /* Organiza o conteúdo verticalmente */
+    align-items: center; /* Centraliza itens horizontalmente */
+    transition: all 0.3s ease; /* Transição suave para o hover */
+}
+
+.evento-content:hover {
+    transform: translateY(-3px); /* Efeito de elevação ao passar o mouse */
+    box-shadow: 0 14px 32px rgba(0,0,0,0.2); /* Sombra mais intensa no hover */
+}
+
+/* ===== IMAGEM ===== */
+.evento-imagem {
+    max-width: 460px; /* Largura máxima da imagem */
+    width: 100%; /* Ocupa 100% da largura do contêiner */
+    height: auto; /* Altura ajustada automaticamente */
+    border-radius: 16px; /* Bordas arredondadas */
+    margin-bottom: 20px; /* Margem inferior */
+    box-shadow: 0 8px 25px rgba(0,0,0,0.2); /* Sombra da imagem */
+}
+
+/* ===== TEXTO ===== */
+.descricao {
+    width: 100%; /* Ocupa toda a largura disponível */
+    color: #333; /* Cor do texto */
+    text-align: justify; /* Justifica o texto */
+}
+
+.descricao h2 {
+    font-size: 1.8em; /* Tamanho da fonte do subtítulo */
+    color: #6a0dad; /* Cor do subtítulo */
+    margin-bottom: 16px; /* Margem inferior */
+    border-left: 4px solid #44c459; /* Borda esquerda como destaque visual */
+    padding-left: 12px; /* Espaçamento interno à esquerda */
+}
+
+.descricao p {
+    font-size: 1em; /* Tamanho da fonte do parágrafo */
+    line-height: 1.7; /* Altura de linha para melhor leitura */
+    margin-bottom: 14px; /* Margem inferior */
+}
+
+/* ===== BOTÃO VOLTAR ORIGINAL ===== */
+.btn-center {
+    text-align: center; /* Centraliza o conteúdo (botão) */
+    margin-top: 22px; /* Margem superior */
+}
+
+.voltar-btn {
+    background-color: #6a0dad; /* Cor de fundo (roxo original) */
+    color: white; /* Cor do texto */
+    padding: 9px 22px; /* Espaçamento interno */
+    border-radius: 26px; /* Bordas arredondadas para o formato de pílula */
+    text-decoration: none; /* Remove sublinhado do link */
+    font-weight: 600; /* Peso da fonte */
+    font-size: 0.95em; /* Tamanho da fonte */
+    transition: all 0.3s ease; /* Transição suave para o hover */
+    box-shadow: 0 3px 9px rgba(106, 13, 173, 0.3); /* Sombra sutil */
+}
+
+.voltar-btn:hover {
+    background-color: #570a99; /* Cor mais escura no hover */
+    box-shadow: 0 5px 12px rgba(87, 10, 153, 0.4); /* Sombra mais intensa no hover */
+    transform: translateY(-2px); /* Efeito de elevação ao passar o mouse */
+}
+
+/* ===== RODAPÉ ===== */
+.rodape {
+    text-align: center; /* Centraliza o texto */
+    color: #f0f0f0; /* Cor do texto claro */
+    font-size: 0.87em; /* Tamanho da fonte */
+    padding: 20px 10px; /* Espaçamento interno */
+    background-color: rgba(0, 0, 0, 0.15); /* Fundo semi-transparente */
+    margin-top: auto; /* Empurra o rodapé para o final do contêiner flexível (body) */
+}
+
+/* ===== RESPONSIVIDADE ===== */
+@media (max-width: 768px) {
+    .menu {
+        padding: 12px 20px; /* Reduz o padding do menu */
+        justify-content: center; /* Centraliza o logo em telas menores */
+    }
+
+    .menu .logo img {
+        height: 40px; /* Reduz o tamanho do logo */
+    }
+
+    .container {
+        margin-top: 90px; /* Ajusta a margem superior por causa do menu fixo */
+        padding: 12px; /* Reduz o padding do container */
+    }
+
+    .evento h1 {
+        font-size: 1.85em; /* Reduz o tamanho da fonte do título */
+    }
+
+    .descricao h2 {
+        font-size: 1.5em; /* Reduz o tamanho da fonte do subtítulo */
+    }
+
+    .descricao p {
+        font-size: 0.95em; /* Reduz o tamanho da fonte do parágrafo */
+    }
+
+    .evento-imagem {
+        max-width: 100%; /* Garante que a imagem se ajuste à largura da tela */
+    }
+}
+
+
+/* EVENTO.CSS */
+/************/
+/************/
+/************/
+/************/
+
+.futuros-eventos {
+    padding: 30px 0; /* Espaçamento interno vertical */
+    background-color: #f8f9fa; /* Fundo leve para a seção de eventos futuros */
+}
+
+.titulo-futuros {
+    text-align: center; /* Centraliza o texto */
+    color: #520baf; /* Cor do título */
+    margin-bottom: 24px; /* Margem inferior */
+    font-size: 1.6em; /* Tamanho da fonte */
+}
+
+.eventos-preview {
+    display: grid; /* Define o layout como grid */
+    grid-template-columns: repeat(auto-fit, 150px); /* Layout de grid com cards de 150px */
+    gap: 12px; /* Espaçamento entre os cards */
+    margin-bottom: 20px; /* Margem inferior */
+    justify-content: center; /* Centraliza os cards no contêiner */
+    margin-left: auto; /* Centraliza horizontalmente */
+    margin-right: auto; /* Centraliza horizontalmente */
+    max-width: 800px; /* Limite de largura para o grid */
+    padding: 0 20px; /* Espaçamento lateral */
+}
+
+.evento-card {
+    display: flex; /* Define como contêiner flexível */
+    flex-direction: column; /* Organiza o conteúdo verticalmente */
+    align-items: flex-start; /* Alinha o conteúdo ao início */
+    width: 150px; /* Largura fixa */
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Sombra sutil */
+    background-color: #f5f5f5; /* Cor de fundo */
+    text-decoration: none; /* Remove sublinhado do link */
+    transition: transform 0.2s ease, box-shadow 0.2s ease; /* Transição suave */
+    cursor: pointer; /* Muda o cursor para indicar clicável */
+    border-radius: 8px; /* Bordas arredondadas */
+    overflow: hidden; /* Garante que a imagem se ajuste ao border-radius */
+}
+
+.evento-card:hover {
+    transform: translateY(-4px); /* Elevação suave ao passar o mouse */
+}
+
+.evento-card img {
+    width: 100%; /* Ocupa toda a largura do card */
+    height: 100px; /* Altura fixa para a imagem */
+    object-fit: cover; /* Garante que a imagem preencha o espaço sem distorcer */
+    display: block; /* Define como bloco */
+}
+
+.evento-card h3 {
+    color: #520baf; /* Cor do título do card */
+    padding: 8px 10px 4px 10px; /* Espaçamento interno */
+    margin: 0; /* Remove margem */
+    font-size: 0.95em; /* Tamanho da fonte */
+    width: 100%; /* Ocupa toda a largura */
+}
+
+.evento-card .local {
+    color: #333; /* Cor do texto */
+    padding: 0 10px 6px; /* Espaçamento interno */
+    margin: 0; /* Remove margem */
+    font-size: 0.88em; /* Tamanho da fonte */
+    width: 100%; /* Ocupa toda a largura */
+}
+
+.evento-card .data {
+    color: #23f107; /* Cor do texto (verde) */
+    padding: 0 12px 8px; /* Espaçamento interno */
+    margin: 0; /* Remove margem */
+    font-weight: bold; /* Peso da fonte */
+    font-size: 0.9em; /* Tamanho da fonte */
+}
+
+.ver-mais {
+    text-align: center; /* Centraliza o conteúdo */
+    margin-top: 30px; /* Margem superior */
+}
+
+.btn-ver-mais {
+    display: inline-block; /* Define como bloco inline */
+    padding: 12px 30px; /* Espaçamento interno */
+    background-color: #520baf; /* Cor de fundo (roxo) */
+    color: white; /* Cor do texto */
+    text-decoration: none; /* Remove sublinhado */
+    border-radius: 25px; /* Bordas arredondadas */
+    transition: background-color 0.3s; /* Transição suave */
+    font-weight: 500; /* Peso da fonte */
+}
+
+.btn-ver-mais:hover {
+    background-color: #23f107; /* Muda a cor de fundo ao passar o mouse (verde) */
+}
+
+
+
+/* FORM.CSS */
+/************/
+/************/
+/************/
+/************/
+
+/* form.css - estilos para o formulário em sobre.php */
+
+/* A página já usa o gradient do base.css no body. Aqui estilizamos apenas o box do formulário */
+.evento {
+    padding: 40px 0; /* Espaçamento vertical */
+}
+
+.evento-content {
+    background: transparent; /* Deixa o background do box controlado pela .form-box */
+    padding: 0; /* Remove padding */
+    border-radius: 12px; /* Bordas arredondadas */
+    display: flex; /* Define como flex */
+    justify-content: center; /* Centraliza o form-box */
+}
+
+.form-box {
+    background: rgba(255,255,255,0.98); /* Fundo quase branco */
+    padding: 28px 30px; /* Espaçamento interno */
+    border-radius: 14px; /* Bordas arredondadas */
+    max-width: 820px; /* Largura máxima */
+    width: 100%; /* Ocupa toda a largura disponível */
+    box-shadow: 0 18px 40px rgba(0,0,0,0.18); /* Sombra */
+    color: #333; /* Cor do texto */
+}
+
+.form-box h1 {
+    margin-top: 0; /* Remove margem superior */
+    margin-bottom: 8px; /* Margem inferior */
+    color: #4e087c; /* Cor do título */
+}
+
+.form-box label {
+    display: block; /* Define como bloco para ocupar a linha */
+    margin: 12px 0 6px; /* Margem vertical */
+    font-weight: 600; /* Peso da fonte */
+    color: #5a2b7b; /* Cor da label */
+}
+
+.form-box input[type="text"],
+.form-box input[type="date"],
+.form-box textarea,
+.form-box input[type="file"] {
+    width: 100%; /* Ocupa toda a largura */
+    padding: 10px 12px; /* Espaçamento interno */
+    border: 1px solid #e6e6e6; /* Borda suave */
+    border-radius: 8px; /* Bordas arredondadas */
+    font-size: 15px; /* Tamanho da fonte */
+    color: #333333e3; /* Cor do texto */
+    background: #fff; /* Fundo branco */
+    box-sizing: border-box; /* Garante que padding e borda sejam incluídos na largura/altura */
+}
+
+.form-box textarea { resize: vertical; } /* Permite redimensionar apenas verticalmente */
+
+.form-actions {
+    margin-top: 16px; /* Margem superior */
+    display: flex; /* Alinha os botões lado a lado */
+    gap: 12px; /* Espaçamento entre itens */
+    align-items: center; /* Alinha verticalmente ao centro */
+}
+
+.form-box button[type="submit"] {
+    background-color: #6a0dad; /* Cor de fundo (roxo) */
+    color: #fff; /* Cor do texto (branco) */
+    padding: 10px 18px; /* Espaçamento interno */
+    border: none; /* Remove borda */
+    border-radius: 8px; /* Bordas arredondadas */
+    cursor: pointer; /* Muda o cursor */
+    font-weight: 700; /* Peso da fonte */
+}
+
+.form-box .voltar-btn {
+    display: inline-block; /* Define como bloco inline */
+    padding: 10px 18px; /* Espaçamento interno */
+    border-radius: 8px; /* Bordas arredondadas */
+    text-decoration: none; /* Remove sublinhado */
+    color: #fff; /* Cor do texto (branco) */
+    background-color: #444444; /* Cor de fundo para o botão voltar no formulário (cinza escuro) */
+}
+
+/* mensagens */
+.alerta.sucesso { background: #d4edda; color: #0d7726; padding: 10px; border-radius: 8px; } /* Estilo para mensagem de sucesso */
+.alerta.erro { background: #f8d7da; color: #721c24; padding: 10px; border-radius: 8px; } /* Estilo para mensagem de erro */
+
+/* preview */
+.form-preview img { max-width: 320px; border-radius: 8px; margin-top: 12px; box-shadow: 0 8px 18px rgba(0,0,0,0.12); } /* Estilo para a imagem de preview no formulário */
+
+/* responsividade */
+@media (max-width: 768px) {
+    .form-box { padding: 20px; } /* Reduz o padding em telas menores */
+}
+
+/* Estilo específico para o campo 'Nome do Evento' (input name="descricao") */
+.form-box input[name="descricao"] {
+    background: transparent; /* Sem fundo dentro da caixa */
+    height: 50px; /* Altura do campo */
+    padding: 10px 12px; /* Espaçamento interno */
+    font-size: 16px; /* Tamanho da fonte */
+    border: 1px solid #e6e6e6; /* Borda */
+    border-radius: 8px; /* Bordas arredondadas */
+    color: #333; /* Cor do texto */
+}
+
+@media (max-width: 768px) {
+    .form-box input[name="descricao"] { height: 42px; } /* Ajusta a altura em telas menores */
+}
+
+
+
+
+
+
+/* FUTUROS_EVENTO.CSS */
+/************/
+/************/
+/************/
+/************/
+
+/* Estilos específicos para a página de futuros eventos */
+
+body {
+    background: linear-gradient(135deg, #09f33048 0%, #6a0dadd5 80%); /* Gradiente de fundo */
+    background-attachment: fixed; /* Fundo fixo */
+    min-height: 100vh; /* Altura mínima de 100% da viewport */
+    display: flex; /* Define como flex */
+    flex-direction: column; /* Organiza verticalmente */
+}
+
+.page-title {
+    text-align: center; /* Centraliza o texto */
+    color: #ffffff; /* Cor do texto (branco) */
+    margin: 80px 0 40px; /* Margem superior para não ficar embaixo da logo fixa */
+    font-size: 2em; /* Tamanho da fonte */
+    font-weight: 600; /* Peso da fonte */
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2); /* Sombra no texto */
+}
+
+/* Menu / logo fixa no canto superior esquerdo */
+.menu {
+    position: fixed; /* Fixa o menu */
+    top: 18px; /* Posição do topo */
+    left: 45px; /* Posição da esquerda */
+    z-index: 1000; /* Garante que fique acima */
+}
+
+.menu .logo img {
+    height: 48px; /* Altura da imagem */
+    width: auto; /* Largura automática */
+    display: block; /* Define como bloco */
+    transition: transform 0.2s ease; /* Transição suave */
+}
+
+.menu .logo img:hover {
+    transform: scale(1.03); /* Efeito de zoom no hover */
+}
+
+/* Removido o container branco */
+
+.eventos-preview {
+    display: grid; /* Define o layout como grid */
+    grid-template-columns: repeat(auto-fit, 150px); /* Layout de grid com cards de 150px */
+    grid-auto-rows: 1fr; /* Faz as linhas terem altura igual, crucial para o alinhamento dos cards */
+    gap: 12px; /* Espaçamento entre os cards */
+    margin-bottom: 20px; /* Margem inferior */
+    justify-content: center; /* Centraliza os cards no contêiner */
+    margin-left: auto; /* Centraliza horizontalmente */
+    margin-right: auto; /* Centraliza horizontalmente */
+    max-width: 800px; /* Limite de largura para o grid */
+    padding: 0 20px; /* Espaçamento lateral */
+}
+
+.evento-card {
+    display: flex; /* Define como flex */
+    flex-direction: column; /* Organiza verticalmente */
+    align-items: flex-start; /* Alinha ao início */
+    width: 150px; /* Largura fixa */
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Sombra */
+    background-color: #f5f5f5; /* Cor de fundo */
+    text-decoration: none; /* Remove sublinhado */
+    transition: transform 0.2s ease, box-shadow 0.2s ease; /* Transição suave */
+    cursor: pointer; /* Muda o cursor */
+    border-radius: 8px; /* Bordas arredondadas */
+    height: 100%; /* Ocupa 100% da altura da célula do grid */
+    min-height: 320px; /* Altura mínima para o layout de todos os cards */
+    overflow: hidden; /* Garante que o conteúdo não vaze */
+}
+
+.card-main {
+    flex: 1 1 auto; /* Permite que esta seção cresça e empurre o conteúdo para baixo */
+    display: flex; /* Define como flex */
+    flex-direction: column; /* Organiza verticalmente */
+}
+
+.card-foot {
+    margin-top: 8px; /* Margem superior */
+}
+
+.evento-card:hover {
+    transform: translateY(-4px); /* Elevação suave ao passar o mouse */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* Sombra mais intensa */
+}
+
+.evento-card img {
+    width: 100%; /* Ocupa toda a largura */
+    height: 100px; /* Altura fixa */
+    object-fit: cover; /* Garante que a imagem preencha o espaço */
+    display: block; /* Define como bloco */
+}
+
+.evento-card h3 {
+    color: #5415a5c0; /* Cor do título */
+    padding: 8px 10px 4px 10px; /* Espaçamento interno */
+    margin: 0; /* Remove margem */
+    font-size: 0.95em; /* Tamanho da fonte */
+    width: 100%; /* Ocupa toda a largura */
+}
+
+/* garantir que os parágrafos dentro dos cards quebrem linhas e sejam visíveis */
+.evento-card p {
+    white-space: normal; /* Permite a quebra de linha */
+    display: block; /* Define como bloco */
+    padding: 0 10px 12px 10px; /* Espaçamento interno */
+    color: #444; /* Cor do texto */
+    font-size: 0.9em; /* Tamanho da fonte */
+}
+
+.programacao {
+    padding: 0 10px 12px 10px; /* Espaçamento interno */
+}
+.programacao strong {
+    display: block; /* Define como bloco */
+    margin-bottom: 6px; /* Margem inferior */
+    color: #520baf96; /* Cor do texto */
+    font-size: 0.95em; /* Tamanho da fonte */
+}
+.programacao ul {
+    margin: 0; /* Remove margem */
+    padding-left: 18px; /* Padding para o marcador da lista */
+}
+.programacao li {
+    font-size: 0.85em; /* Tamanho da fonte */
+    color: #333; /* Cor do texto */
+    margin-bottom: 4px; /* Margem inferior */
+}
+
+.evento-card .local {
+    color: #333; /* Cor do texto */
+    padding: 0 10px 6px; /* Espaçamento interno */
+    margin: 0; /* Remove margem */
+    font-size: 0.88em; /* Tamanho da fonte */
+    width: 100%; /* Ocupa toda a largura */
+}
+
+.evento-card .data {
+    color: #54585480; /* Cor do texto (cinza transparente) */
+    padding: 0 12px 8px; /* Espaçamento interno */
+    margin: 0; /* Remove margem */
+    font-weight: bold; /* Peso da fonte */
+    font-size: 0.9em; /* Tamanho da fonte */
+}
+
+.voltar-btn {
+    display: inline-block; /* Define como bloco inline */
+    background-color: #520baf; /* Cor de fundo (roxo) */
+    color: white; /* Cor do texto (branco) */
+    padding: 10px 25px; /* Espaçamento interno */
+    border-radius: 25px; /* Bordas arredondadas */
+    text-decoration: none; /* Remove sublinhado */
+    font-weight: 500; /* Peso da fonte */
+    transition: all 0.3s ease; /* Transição suave */
+    margin: 20px 0; /* Margem vertical */
+    box-shadow: 0 3px 6px rgba(82, 11, 175, 0.2); /* Sombra */
+}
+
+.voltar-btn:hover {
+    background-color: #3f0885; /* Roxo mais escuro */
+    transform: translateY(-2px); /* Efeito de elevação */
+    box-shadow: 0 4px 8px rgba(82, 11, 175, 0.3); /* Sombra mais intensa */
+}
+
+.btn-center {
+    text-align: center; /* Centraliza o texto */
+    margin: 60px 0 2px 0; /* Margem superior grande */
+}
+
+.rodape {
+    text-align: center; /* Centraliza o texto */
+    color: #ffffff; /* Cor do texto (branco) */
+    padding: 20px; /* Espaçamento interno */
+    margin-top: auto; /* Empurra o rodapé para o final */
+    background-color: rgba(0, 0, 0, 0.1); /* Fundo semi-transparente */
+}
+
+
+
+/* LOGIN.CSS */
+/************/
+/************/
+/************/
+/************/
+
+
+body {
+    font-family: "Poppins", sans-serif; /* Define a família de fontes */
+    background-image: url(../images/planofun_login.png); /* Imagem de fundo para a tela de login */
+    display: flex; /* Define como flex */
+    justify-content: center; /* Centraliza horizontalmente o contêiner */
+    align-items: center; /* Centraliza verticalmente o contêiner */
+    min-height: 100vh; /* Altura mínima de 100% da viewport */
+    margin: 0; /* Remove margem */
+}
+
+.container {
+    background: #eeedee; /* Cor de fundo (cinza claro) */
+    padding: 30px; /* Espaçamento interno */
+    border-radius: 8px; /* Bordas arredondadas */
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Sombra */
+    width: 100%; /* Ocupa toda a largura */
+    max-width: 400px; /* Limite de largura para a caixa de login */
+    text-align: center; /* Centraliza o texto */
+}
+
+h2 {
+    color: #a588af; /* Cor do título */
+    margin-bottom: 10px; /* Margem inferior */
+    font-size: 22px; /* Tamanho da fonte */
+}
+
+form {
+    display: flex; /* Define como flex */
+    flex-direction: column; /* Organiza verticalmente */
+}
+
+label {
+    text-align: left; /* Alinha o texto à esquerda */
+    margin-bottom: 5px; /* Margem inferior */
+    color: #555; /* Cor do texto */
+    font-weight: bold; /* Peso da fonte */
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"] {
+    padding: 10px; /* Espaçamento interno */
+    margin-bottom: 15px; /* Margem inferior */
+    border: 1px solid #23f107; /* Borda (verde) */
+    border-radius: 4px; /* Bordas arredondadas */
+    font-size: 16px; /* Tamanho da fonte */
+    color: #333; /* Cor do texto (cinza escuro legível) */
+    background-color: cb9fe4; /* Cor de fundo */
+}
+
+/* --- ESTILOS PARA O PLACEHOLDER (Adicionados/Modificados) --- */
+/* A cor do texto do placeholder é definida para a mesma cor do container (#cb9fe4) */
+input::placeholder {
+    color: #cb9fe4; /* Cor do placeholder */
+    opacity: 1; /* Garante que não haja transparência (padrão em alguns navegadores) */
+}
+
+/* Chrome, Edge, Safari, Opera */
+input::-webkit-input-placeholder {
+    color: #cb9fe4; /* Cor do placeholder */
+}
+
+/* Firefox 19+ */
+input::-moz-placeholder {
+    color: #cb9fe4; /* Cor do placeholder */
+    opacity: 1; /* Garante opacidade */
+}
+
+/* IE 10+ */
+input:-ms-input-placeholder {
+    color: #cb9fe4; /* Cor do placeholder */
+}
+
+button {
+    background-color: #520baf; /* Cor de fundo (roxo) */
+    color: white; /* Cor do texto (branco) */
+    padding: 10px; /* Espaçamento interno */
+    border: none; /* Remove borda */
+    border-radius: 4px; /* Bordas arredondadas */
+    cursor: pointer; /* Muda o cursor */
+    font-size: 16px; /* Tamanho da fonte */
+    transition: background-color 0.3s; /* Transição suave */
+}
+
+button:hover {
+    background-color: #23f107; /* Cor de hover para o botão principal (verde) */
+}
+
+.alerta {
+    padding: 10px; /* Espaçamento interno */
+    margin-bottom: 15px; /* Margem inferior */
+    border-radius: 4px; /* Bordas arredondadas */
+    font-weight: bold; /* Peso da fonte */
+}
+
+.sucesso {
+    background-color: #d4edda; /* Cor de fundo (verde claro) */
+    color: #0d7726; /* Cor do texto (verde escuro) */
+    border: 1px solid #c3e6cb; /* Borda */
+}
+
+.erro {
+    background-color: #f8d7da; /* Cor de fundo (vermelho claro) */
+    color: #c70f22c7; /* Cor do texto (vermelho escuro) */
+    border: 1px solid #f5c6cb; /* Borda */
+}
+
+a {
+    color: #a608f0; /* Cor do link (roxo) */
+    text-decoration: none; /* Remove sublinhado */
+}
+
+a:hover {
+    text-decoration: underline; /* Adiciona sublinhado no hover */
+}
+
+/* Logo do formulário de cadastro */
+.logo-cadastro img {
+    max-width: 89px; /* Largura máxima */
+    width: 100%; /* Ocupa toda a largura */
+    height: auto; /* Altura automática */
+    display: block; /* Define como bloco */
+    margin: 0 auto 18px auto; /* Centraliza a logo */
+}
+
+
+
+
+/* STYLE.CSS */
+/************/
+/************/
+/************/
+/************/
+
+
+*{
+    margin: 0; /* Remove margem */
+    padding: 0; /* Remove padding */
+    box-sizing: border-box; /* Garante que padding e borda não aumentem o tamanho total do elemento */
+    font-family: "Poppins", sans-serif; /* Define a família de fontes */
+}
+
+/* Body: reservado espaço no topo para o header fixo
+   padding-top sincroniza com a altura do header para evitar sobreposição do conteúdo */
+body{
+    background-color: #ffffff; /* Cor de fundo (branco) */
+    padding-top: 52px; /* Espaço superior ajustado para o header fixo reduzido */
+}
+
+/* Estilos para as páginas de detalhes do evento */
+.evento-detalhes {
+    padding: 40px 0; /* Espaçamento vertical */
+}
+
+.evento-header {
+    display: flex; /* Layout flexível para alinhar imagem e informações */
+    gap: 30px; /* Espaçamento entre os itens */
+    margin-bottom: 30px; /* Margem inferior */
+}
+
+.evento-imagem {
+    max-width: 500px; /* Largura máxima */
+    border-radius: 10px; /* Bordas arredondadas */
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1); /* Sombra */
+}
+
+.evento-info {
+    flex: 1; /* Permite que o bloco de informações ocupe o espaço restante */
+}
+
+.evento-info h1 {
+    font-size: 2.5em; /* Tamanho da fonte */
+    color: #333; /* Cor do texto */
+    margin-bottom: 15px; /* Margem inferior */
+}
+
+.evento-data, .evento-local {
+    font-size: 1.2em; /* Tamanho da fonte */
+    color: #666; /* Cor do texto */
+    margin-bottom: 10px; /* Margem inferior */
+}
+
+.evento-descricao {
+    margin-top: 30px; /* Margem superior */
+}
+
+.evento-descricao h2 {
+    color: #333; /* Cor do texto */
+    font-size: 1.8em; /* Tamanho da fonte */
+    margin-bottom: 20px; /* Margem inferior */
+}
+
+.evento-descricao h3 {
+    color: #444; /* Cor do texto */
+    font-size: 1.4em; /* Tamanho da fonte */
+    margin: 25px 0 15px; /* Margem vertical */
+}
+
+.evento-descricao p {
+    color: #666; /* Cor do texto */
+    line-height: 1.6; /* Altura da linha */
+    margin-bottom: 15px; /* Margem inferior */
+}
+
+.evento-descricao ul {
+    list-style-position: inside; /* Posiciona o marcador dentro do conteúdo */
+    margin-left: 20px; /* Margem esquerda */
+    color: #666; /* Cor do texto */
+}
+
+.evento-descricao ul li {
+    margin-bottom: 8px; /* Margem inferior */
+}
+
+.interface{
+    max-width: 80%; /* Largura máxima para centralizar o conteúdo */
+    margin: 0 auto; /* Centraliza a interface */
+}
+
+header .btn-contato button, .hero-site button{
+    font-size: 18px; /* Tamanho da fonte */
+    background-color: transparent; /* Fundo transparente */
+    border: 2px solid #2cc50d; /* Borda (verde) */
+    cursor: pointer; /* Muda o cursor */
+    transition: .5s; /* Transição suave */
+}
+
+/* Estilo do header*/
+
+/* Header principal: barra fixa no topo, reduzida em altura para um layout compacto
+   Usamos position:fixed para mante-la sempre visível; z-index alto para ficar acima do conteúdo */
+header{
+    width: 100%; /* Ocupa toda a largura */
+    padding: 8px 0; /* Reduz a altura da barra */
+    position: fixed !important; /* Fixa a posição */
+    top: 0; /* Alinha ao topo */
+    left: 0; /* Alinha à esquerda */
+    right: 0; /* Alinha à direita */
+    z-index: 9999; /* Garante que o header fique acima do conteúdo durante o scroll */
+}
+
+/* regra específica e bem seletiva para forçar o header a ficar fixo */
+/* Seletor específico #site-header: regras de fallback/força para garantir comportamento
+   - fundo semi-transparente para cobrir o conteúdo ao rolar
+   - box-shadow sutil para separar do conteúdo */
+#site-header{
+    position: fixed !important; /* Fixa a posição */
+    top: 0 !important; /* Alinha ao topo */
+    left: 0 !important; /* Alinha à esquerda */
+    right: 0 !important; /* Alinha à direita */
+    width: 100% !important; /* Ocupa toda a largura */
+    z-index: 100000 !important; /* Z-index muito alto */
+    background: rgba(255,255,255,0.98); /* Fundo leve para cobrir conteúdo ao rolar */
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08); /* Sombra sutil */
+}
+
+header .interface{
+    display: flex; /* Define como flex */
+    justify-content: space-between; /* Espaçamento entre itens */
+    align-items: center; /* Alinha verticalmente ao centro */
+}
+
+header .logo img{
+    max-width: 64px; /* Largura máxima da logo reduzida */
+}
+
+header .menu-desktop nav ul{
+    list-style: none; /* Remove marcadores da lista */
+}
+
+/* Menu de navegação: espaçamento entre itens controlado para manter legibilidade
+   e permitir alinhamento próximo à área de autenticação */
+header .menu-desktop nav ul li{
+    display: inline-block; /* Define como bloco inline */
+    margin: 0 22px; /* Reduz espaço entre itens para caber próximo ao login */
+}
+
+/* posiciona o menu próximo ao botão de login sem encostar nele */
+/* Posicionamento do menu-desktop: usa margin-left:auto para empurrar o menu
+   para a direita (logo permanece à esquerda). margin-right cria espaçamento
+   seguro até o botão de login/área de autenticação. */
+header .menu-desktop{
+    margin-left: auto; /* Empurra o menu para a direita, deixando a logo à esquerda */
+    margin-right: 48px; /* Aumenta distância até o botão/login para evitar ficar muito próximo */
+}
+
+/* garante um espaçamento maior entre o menu e a área de autenticação */
+/* Área de autenticação (login/Olá): espaço adicional à esquerda para não colar no menu */
+header .btn-contato{
+    margin-left: 24px; /* Margem esquerda */
+}
+
+header .menu-desktop nav ul li a{
+    color: #298a32d3; /* Cor do link (verde transparente) */
+    text-decoration: none; /* Remove sublinhado */
+    display: inline-block; /* Define como bloco inline */
+    transition: .2s; /* Transição suave */
+}
+
+.menu-desktop nav a:hover{
+    transform: scale(1.05); /* Efeito de zoom no hover do link */
+}
+
+header .btn-contato button{
+    width: 80px; /* Largura do botão */
+    height: 30px; /* Altura do botão */
+}
+
+
+
+header .btn-contato button:hover, .hero-site button:hover{
+    background-color: #520baf; /* Cor de fundo no hover (roxo) */
+    color: #2cc50d; /* Cor do texto no hover (verde) */
+}
+
+/* Estilo do hero*/
+
+/* Hero (área principal): controla altura, imagem de fundo e espaçamento
+   margin-top deixa o bloco um pouco abaixo do header fixo para boa separação visual */
+section.hero-site{
+    height: 98vh; /* Altura de 98% da viewport */
+    background-image: url(../images/planodefundo.png); /* Imagem de fundo */
+    background-repeat: no-repeat; /* Não repete a imagem */
+    background-size: cover; /* Cobre todo o espaço */
+    background-position: center; /* Centraliza a imagem */
+    color: #4e087c; /* Cor do texto (roxo escuro) */
+    margin-top: 50px; /* Margem superior para posicionar abaixo do header fixo */
+}
+
+.hero-site .interface{
+    display: flex; /* Define como flex */
+    align-items: flex-start; /* Posiciona o conteúdo no topo do hero */
+    height: 100%; /* Ocupa 100% da altura */
+    padding-top: 28px; /* Espaçamento superior */
+}
+
+.hero-site .txt-hero h1{
+    font-size: 40px; /* Tamanho da fonte */
+    line-height: 70px; /* Altura da linha */
+    font-weight: 200; /* Peso da fonte */
+}
+
+.hero-site .txt-hero h1 span{
+    display: block; /* Define como bloco */
+    font-weight: 800; /* Peso da fonte */
+    margin-top: -30px; /* Margem superior negativa */
+}
+
+.hero-site .txt-hero p{
+    font-size: 25px; /* Tamanho da fonte */
+    font-weight: 300; /* Peso da fonte */
+    margin: 20px 0; /* Margem vertical */
+}
+
+.hero-site .txt-hero p span{
+    display: block; /* Define como bloco */
+}
+
+.hero-site button{
+    width: 220px; /* Largura do botão */
+    height: 60px; /* Altura do botão */
+    font-size: 20px; /* Tamanho da fonte */
+}
+
+/* Estilo das vantangens */
+
+section.vantagens{
+    padding: 80px 0; /* Espaçamento vertical */
+}
+
+.vantagens .itens-container{
+    display: flex; /* Define como flex */
+    align-items: center; /* Alinha verticalmente ao centro */
+    justify-content: space-between; /* Espaçamento entre itens */
+    gap: 10%; /* Espaçamento entre as colunas */
+    margin-bottom: -80px; /* Margem inferior negativa */
+}
+
+.vantagens .itens-container .img-itens img{
+    max-width: 420px; /* Largura máxima da imagem */
+}
+
+.img-itens.img-2 img { max-width: 42px; } /* Largura da segunda imagem */
+
+
+.vantagens .itens-container .txt-itens h3{
+    font-size: 35px; /* Tamanho da fonte */
+    line-height: 50px; /* Altura da linha */
+    margin-bottom: 20px; /* Margem inferior */
+    color: #069c0677; /* Cor do texto (verde transparente) */
+}
+
+.itens-container .txt-itens h3 span{
+    font-weight: 200; /* Peso da fonte */
+    color: #4e087c; /* Cor do texto (roxo escuro) */
+}
+.vantagens .itens-container .txt-itens p{
+    font-size: 18px; /* Tamanho da fonte */
+    line-height: 25px; /* Altura da linha */
+    font-weight: 300; /* Peso da fonte */
+}
+
+/*estilos de pesquisas */
+
+.item{
+    display: flex; /* Define como flex */
+    gap: 16px; /* Espaçamento entre itens */
+    overflow-x: auto; /* Permite a rolagem horizontal */
+    overflow-y: hidden; /* Esconde a barra de rolagem vertical */
+    flex-wrap: nowrap; /* Impede a quebra de linha dos itens */
+    scroll-snap-type: x mandatory; /* Efeito de "snap" ao rolar */
+    margin-top: 55px; /* Margem superior */
+    margin-bottom: 20px; /* Margem inferior */
+
+    /* === INÍCIO DO CÓDIGO PARA ESCONDER A BARRA === */
+    -ms-overflow-style: none; /* Oculta a barra de rolagem no IE e Edge Legacy */
+    scrollbar-width: none; /* Oculta a barra de rolagem no Firefox */
+}
+
+/* Chrome, Edge, Safari (Webkit) */
+.item::-webkit-scrollbar {
+    display: none; /* Oculta a barra de rolagem */
+    width: 0; /* Largura zero */
+    height: 0; /* Altura zero */
+}
+/* === FIM DO CÓDIGO PARA ESCONDER A BARRA === */
+
+
+
+
+.item-card{
+    display: flex; /* Define como flex */
+    flex-direction: column; /* Organiza verticalmente */
+    align-items: flex-start; /* Alinha o conteúdo ao início */
+    width: 150px; /* Largura fixa */
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Sombra */
+    background-color: #f5f5f5; /* Cor de fundo */
+    text-decoration: none; /* Remove sublinhado */
+    transition: transform 0.2s ease, box-shadow 0.2s ease; /* Transição suave */
+    cursor: pointer; /* Muda o cursor */
+}
+
+.item-card:hover {
+    transform: translateY(-5px); /* Efeito de elevação ao passar o mouse */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* Sombra mais intensa no hover */
+}
+
+
+.input-group{
+display: flex; /* Alinha o ícone e o campo de input */
+align-items: center; /* Alinha verticalmente ao centro */
+background-color: #520baf; /* Cor de fundo (roxo) */
+padding: 4px 8px; /* Espaçamento interno */
+border-radius: 24px; /* Bordas arredondadas */
+gap: 6px; /* Espaçamento entre o ícone e o input */
+width: 300px; /* Largura fixa */
+}
+
+.input-icon{
+display: flex; /* Define como flex */
+align-items: center; /* Alinha verticalmente ao centro */
+justify-content: center; /* Centraliza horizontalmente */
+border-radius: 100%; /* Bordas arredondadas (círculo) */
+display: flex; /* Define como flex */
+min-width: 32px; /* Largura mínima */
+min-height: 32px; /* Altura mínima */
+background-color: #0b9b1e; /* Cor de fundo (verde) */
+color: #ffffff; /* Cor do ícone (branco) */
+}
+
+.input-field:focus{
+outline: none; /* Remove a borda de foco padrão do navegador */
+}
+
+.input-field{
+width: 100%; /* Ocupa toda a largura */
+border: none; /* Remove borda */
+background-color: transparent; /* Fundo transparente */
+color: #ffffff; /* Cor do texto (branco) */
+}
+
+
+
+.item-imagem{
+max-width: 150px; /* Largura máxima */
+height: 180px; /* Altura */
+}
+
+.item-imagem img{
+max-width: 150px; /* Largura máxima */
+height: 150px; /* Altura */
+object-fit: cover; /* Cobre o espaço */
+border-radius: 5px; /* Bordas arredondadas */
+}
+
+.item-title{
+font-size: 18px; /* Tamanho da fonte */
+color: #4e087c; /* Cor do texto (roxo escuro) */
+margin-top: 8px; /* Margem superior */
+margin-left: 5px; /* Margem esquerda */
+}
+
+.item-data{
+font-size: 12px; /* Tamanho da fonte */
+margin-top: -20px; /* Margem superior negativa */
+color: #666; /* Cor do texto (cinza) */
+margin-left: 2px; /* Margem esquerda */
+}
+
+.item-local{
+font-size: 12px; /* Tamanho da fonte */
+color: #666; /* Cor do texto (cinza) */
+margin-top: 10px; /* Margem superior */
+max-width: 50%; /* Largura máxima */
+margin-left: 2px; /* Margem esquerda */
+}
+
+
+
+/* 1. O novo container pai deve ser RELATIVO */
+.carousel-wrapper {
+    position: relative; /* Define o contexto para o posicionamento absoluto dos botões */
+    margin-top: 20px; /* Adiciona margem se necessário para separação */
+}
+
+/* 2. O botão deve ser ABSOLUTO para flutuar */
+.scroll-button {
+    position: absolute; /* Permite flutuar sobre o carrossel */
+    margin-top: -85px; /* Margem superior negativa */
+    top: 60px; /* Posição do topo */
+    z-index: 10; /* Garante que fique acima dos itens */
+    transform: translateY(-50%); /* Centraliza verticalmente */
+    background-color: rgba(82, 11, 175, 0.8); /* Cor de fundo semi-transparente (roxo) */
+    color: white; /* Cor do texto (branco) */
+    border: none; /* Remove borda */
+    border-radius: 50%; /* Bordas arredondadas (círculo) */
+    width: 25px; /* Largura */
+    height: 25px; /* Altura */
+    font-size: 20px; /* Tamanho da fonte */
+    cursor: pointer; /* Muda o cursor */
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2); /* Sombra */
+    transition: background-color 0.3s; /* Transição suave */
+}
+
+/* Posicionamento à Direita */
+.scroll-button.right {
+    right: 10px; /* Distância da borda direita */
+}
+
+/* NOVO: Posicionamento Específico para o botão da Esquerda */
+.scroll-button.left {
+    left: 10px; /* Distância da borda esquerda do container */
+}
+
+/* Opcional: Efeito hover */
+.scroll-button:hover {
+    background-color: #520baf; /* Cor de fundo no hover (roxo) */
+}
+
+/**/
+.no-results-card {
+    width: 150px; /* Largura do card */
+    text-align: center; /* Centraliza o texto */
+    background-color: #ffff; /* Cor de fundo (branco) */
+    border: 2px solid #e20a0a; /* Borda de destaque (vermelho) */
+    border-radius: 5px; /* Bordas arredondadas */
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Sombra */
+    display: none; /* Inicialmente oculto */
+}
+
+.no-results-content {
+    font-size: 20px; /* Tamanho da fonte */
+    font-weight: bold; /* Peso da fonte */
+    color: #ce2222; /* Cor do texto (vermelho) */
+}
+
+.no-results-content p {
+    font-size: 14px; /* Tamanho da fonte */
+    font-weight: normal; /* Peso da fonte normal */
+    color: #666; /* Cor do texto (cinza) */
+    margin-top: 10px; /* Margem superior */
+}
+
+
+.no-results-content h3 {
+    font-size: 15px; /* Tamanho da fonte */
+    color: #343a40; /* Cor de texto escuro */
+    margin: 5px 0; /* Margem vertical */
+}
+
+.no-results-content h3 span{
+    display: block; /* Define como bloco */
+    font-weight: 800; /* Peso da fonte */
+}
+
+
+.fa-folder-open{
+    color: #1061bd; /* Cor do ícone (azul) */
+}

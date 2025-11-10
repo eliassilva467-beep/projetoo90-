@@ -1,0 +1,95 @@
+.futuros-eventos {
+    padding: 30px 0; /* reduzido */
+    background-color: #f8f9fa;
+}
+
+.titulo-futuros {
+    text-align: center;
+    color: #520baf;
+    margin-bottom: 24px;
+    font-size: 1.6em; /* reduzido */
+}
+
+.eventos-preview {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, 150px);
+    gap: 12px;
+    margin-bottom: 20px;
+    justify-content: center;
+    margin-left: auto;
+    margin-right: auto;
+    max-width: 800px;
+    padding: 0 20px;
+}
+
+.evento-card {
+    /* alinhar visual com .item-card */
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: 150px; /* mesma largura do item-card */
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    background-color: #f5f5f5;
+    text-decoration: none;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    cursor: pointer;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.evento-card:hover {
+    transform: translateY(-4px);
+}
+
+.evento-card img {
+    width: 100%;
+    height: 100px; /* menor para caber na largura reduzida */
+    object-fit: cover;
+    display: block;
+}
+
+.evento-card h3 {
+    color: #520baf;
+    padding: 8px 10px 4px 10px;
+    margin: 0;
+    font-size: 0.95em;
+    width: 100%;
+}
+
+.evento-card .local {
+    color: #333;
+    padding: 0 10px 6px;
+    margin: 0;
+    font-size: 0.88em;
+    width: 100%;
+}
+
+.evento-card .data {
+    color: #23f107;
+    padding: 0 12px 8px; /* reduzido */
+    margin: 0;
+    font-weight: bold;
+    font-size: 0.9em;
+}
+
+.ver-mais {
+    text-align: center;
+    margin-top: 30px;
+}
+
+.btn-ver-mais {
+    display: inline-block;
+    padding: 12px 30px;
+    background-color: #520baf;
+    color: white;
+    text-decoration: none;
+    border-radius: 25px;
+    transition: background-color 0.3s;
+    font-weight: 500;
+}
+
+.btn-ver-mais:hover {
+    background-color: #23f107;
+
+    
+}
